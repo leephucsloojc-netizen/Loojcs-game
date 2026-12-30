@@ -32,8 +32,35 @@ function renderGames(){const q=search.value.trim().toLocaleLowerCase("vi"),visib
 search.addEventListener("input",renderGames);document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.category;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));renderGames()}));
 function stopTimers(){clearInterval(snakeTimer);clearInterval(tapTimer);snakeTimer=tapTimer=null;if(keyHandler){window.removeEventListener("keydown",keyHandler);keyHandler=null}}
 function closeGame(){stopTimers();document.getElementById("game-screen").style.display="none"}
-function openGame(id){stopTimers();document.getElementById("game-screen").style.display="block";if(id==="snake")snakeGame();if(id==="tap")tapGame();if(id==="memory")memoryGame()}
-renderGames();
+function openGame(id){
+  stopTimers();
+
+  const screen = document.getElementById("game-screen");
+  const panel = document.getElementById("game-panel");
+
+  screen.style.display = "block";
+
+  if(id === "snake"){
+    panel.innerHTML = `
+      <iframe
+        src="./snake.html"
+        title="Snake Dragon"
+        style="
+          display:block;
+          width:100%;
+          height:calc(100dvh - 100px);
+          min-height:550px;
+          border:0;
+          border-radius:16px;
+          background:#081c15;
+        ">
+      </iframe>
+    `;
+  }
+
+  if(id === "tap") tapGame();
+  if(id === "memory") memoryGame();
+}
 
 /* SNAKE BLOCK — bản tích hợp nâng cấp */
 function snakeGame(){
