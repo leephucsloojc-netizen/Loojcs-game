@@ -1,68 +1,672 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#10152b">
-<title>Loojcs Games — Game hay nhất mọi thời đại của Lê Phúc Loojc</title>
+<title>Loojcs Games</title>
+
 <style>
-:root{--bg:#10152b;--panel:#1b2340;--panel2:#242e50;--text:#f6f7ff;--muted:#aab4d0;--cyan:#54dcff;--yellow:#ffd45b;--pink:#ff78ad}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#354b85 0,#171e3a 48%,#0c1124 100%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}
-.topbar{height:72px;padding:0 max(4%,calc((100% - 1240px)/2));display:flex;align-items:center;gap:22px;position:sticky;top:0;z-index:20;background:#11182beF;border-bottom:1px solid #ffffff16;backdrop-filter:blur(16px)}
-.brand{font-weight:1000;font-size:23px;letter-spacing:-1px;color:#fff;white-space:nowrap;text-shadow:0 3px 0 #384b83}.brand span{color:var(--cyan)}.brand b{color:var(--yellow);margin-left:4px}
-.searchbox{flex:1;max-width:490px;position:relative}.searchbox:before{content:"⌕";position:absolute;left:15px;top:3px;font-size:27px;color:#9eafd5}.search{width:100%;border:1px solid #ffffff20;background:#ffffff0d;border-radius:15px;padding:12px 15px 12px 43px;outline:none;color:white}.search::placeholder{color:#9eabc9}.search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #54dcff20}.nav{margin-left:auto}.nav a{font-size:13px;font-weight:900;color:#d7e5ff;text-decoration:none}
-.hero-wrap{max-width:1240px;width:92%;margin:28px auto 34px}.hero{min-height:320px;border-radius:30px;position:relative;overflow:hidden;padding:44px 5%;display:flex;align-items:center;background:linear-gradient(115deg,#2359a8 0%,#5847a5 52%,#a34383 100%);border:1px solid #ffffff35;box-shadow:0 18px 0 #090e20,0 25px 55px #0008}
-.hero:before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;right:8%;top:-160px;background:#ffffff18;box-shadow:0 0 0 35px #ffffff0c,0 0 0 75px #ffffff08}
-.hero:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:27%;bottom:-190px;background:#54dcff30}
-.hero-copy{position:relative;z-index:2;max-width:600px}.kicker{display:inline-block;padding:8px 13px;background:#10152b55;border:1px solid #ffffff55;border-radius:999px;color:#bdf5ff;font-size:11px;font-weight:1000;letter-spacing:1.6px}
-.hero h1{font-size:clamp(36px,5.5vw,66px);line-height:.98;letter-spacing:-2.5px;color:white;margin:16px 0 12px;text-shadow:0 5px 0 #202b5b}.hero p{color:#f1edff;font-weight:750;font-size:clamp(14px,2vw,18px);max-width:440px;line-height:1.55}
-.hero-cta{border:0;border-radius:14px;padding:14px 22px;background:linear-gradient(#fff0a9,#ffc53e);color:#60400d;font-weight:1000;box-shadow:0 6px 0 #a66a1a;margin-top:10px;transition:.18s}.hero-cta:hover{transform:translateY(-3px);filter:brightness(1.06)}
-.hero-mascot{position:absolute;right:9%;bottom:-18px;font-size:clamp(130px,23vw,220px);filter:drop-shadow(0 18px 0 #10152b75);animation:bob 3.5s ease-in-out infinite;z-index:1}@keyframes bob{50%{transform:translateY(-13px) rotate(4deg)}}
-main{width:92%;max-width:1240px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;margin:32px 0 16px}.section-head h2{font-size:27px;margin:0;color:#fff;letter-spacing:-.5px}.section-head p{font-size:13px;color:var(--muted);margin:6px 0 0}
-.chip-row{display:flex;gap:10px;overflow:auto;padding:4px 2px 18px}.chip{border:1px solid #ffffff20;background:#202a49;color:#c4cce1;border-radius:12px;padding:10px 16px;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 4px 0 #0b1022;transition:.15s}.chip.active,.chip:hover{background:linear-gradient(135deg,#55ddff,#5e9cff);color:#101a37;border-color:#8ceaff}
-.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px}.game-card{background:linear-gradient(145deg,#293556,#1a2340);border:1px solid #ffffff20;border-radius:23px;overflow:hidden;box-shadow:0 7px 0 #090e20,0 16px 30px #0004;transition:transform .2s,box-shadow .2s;cursor:pointer}.game-card:hover{transform:translateY(-7px) scale(1.012);box-shadow:0 10px 0 #090e20,0 22px 35px #0006}
-.cover{height:205px;position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate}.cover:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff20;border:2px solid #ffffff45;box-shadow:0 0 0 20px #ffffff0c,0 0 0 40px #ffffff08;z-index:-1}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff20,transparent 48%,#0003);z-index:-1}
-.cover-emoji{position:relative;z-index:1;font-size:100px;filter:drop-shadow(0 12px 0 #10152b66);transform:rotate(-8deg);transition:.25s}.game-card:hover .cover-emoji{transform:translateY(-7px) rotate(5deg) scale(1.08)}
-.game-label{position:absolute;z-index:2;left:13px;top:13px;border-radius:9px;padding:7px 10px;background:#11182bdc;color:#eafaff;border:1px solid #ffffff35;font-size:10px;font-weight:1000;letter-spacing:.7px}
-.card-body{padding:16px 17px 17px}.card-body h3{font-size:18px;margin:0 0 7px;color:white}.card-body p{font-size:12px;line-height:1.55;color:#b2bdd8;margin:0;min-height:38px}.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:15px}.tag{font-size:10px;font-weight:900;color:#b8f2ff;background:#54dcff18;border:1px solid #54dcff30;border-radius:8px;padding:7px 10px}.play-pill{width:37px;height:37px;border-radius:12px;background:linear-gradient(#fff0a9,#ffc53e);color:#65430d;display:grid;place-items:center;box-shadow:0 4px 0 #a66a1a;font-size:14px}
-.no-result{grid-column:1/-1;text-align:center;background:#202a49;padding:32px;border-radius:18px;color:#b2bdd8;border:1px solid #ffffff20}footer{text-align:center;color:#8794b7;font-size:12px;padding:48px 12px 30px}
-#game-screen{display:none;position:fixed;inset:0;z-index:50;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 13px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(circle at top,#283e70,#10152b 65%)}
-.game-toolbar{max-width:900px;margin:0 auto 13px;display:flex;justify-content:space-between;align-items:center}.game-toolbar strong{color:var(--cyan);font-weight:1000}.exit-btn{border:1px solid #ffffff30;background:#202a49;color:#fff;border-radius:12px;padding:10px 14px;font-weight:900;box-shadow:0 4px 0 #090e20}
-#game-panel{max-width:900px;min-height:490px;margin:auto;text-align:center;background:#1b2340;border:1px solid #ffffff24;border-radius:25px;padding:clamp(14px,4vw,28px);box-shadow:0 8px 0 #090e20,0 18px 40px #0005;color:white}
-#game-panel h2{margin:0 0 5px;font-size:27px;color:#fff}.sub{margin:0 0 14px;color:#aab4d0;font-size:13px}.stat{display:inline-flex;align-items:center;gap:7px;margin:4px;padding:9px 13px;background:#111a32;border:1px solid #ffffff18;border-radius:11px;color:#aab4d0;font-size:11px;font-weight:900}.stat b{font-size:17px;color:var(--cyan)}
-.action-btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(#fff0a8,#ffc94b);color:#684313;font-weight:1000;box-shadow:0 5px 0 #a66a1a;margin:5px}.action-btn:active{transform:translateY(3px)}
-.menu-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto}.menu-row button,.menu-row select{border:1px solid #ffffff24;background:#111a32;border-radius:11px;padding:9px 11px;color:#dbe4ff;font-size:12px;font-weight:850}.menu-row button.selected{background:#174d50;border-color:#54dcff;color:#baf6ff}
-.snake-layout{display:grid;grid-template-columns:minmax(0,420px) minmax(180px,1fr);gap:18px;align-items:center;justify-content:center;max-width:720px;margin:12px auto}.snake-side{background:#111a32;border:1px solid #ffffff20;border-radius:16px;padding:12px}.snake-side h3{margin:3px 0 8px;font-size:14px}.snake-side p{font-size:12px;color:#aab4d0;line-height:1.5}.snake-canvas{display:block;width:min(100%,420px);height:auto;aspect-ratio:1;margin:8px auto;border-radius:17px;border:4px solid #54dcff;background:#132b3d;box-shadow:0 6px 0 #236b83;touch-action:none}
-.dpad{display:grid;grid-template-columns:repeat(3,54px);gap:7px;justify-content:center;margin:12px auto}.dpad button{border:0;border-radius:12px;background:linear-gradient(#75c8ff,#338ee0);color:white;font-size:20px;font-weight:1000;box-shadow:0 4px 0 #2368ad;padding:9px}.dpad .blank{visibility:hidden}
-.tap-target{width:min(220px,65vw);aspect-ratio:1;border-radius:50%;border:8px solid #fff;background:radial-gradient(circle at 32% 25%,#fff6b7,#ffcf55 48%,#ff9d38 80%);box-shadow:0 0 0 8px #ffcf5540,0 9px 0 #a66a1a;color:#714411;font-size:35px;font-weight:1000}
-.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(50px,78px));gap:10px;justify-content:center;margin:22px auto}.memory-card{aspect-ratio:1;border:0;border-radius:14px;background:linear-gradient(145deg,#83caff,#388fe0);color:white;font-size:clamp(25px,6vw,36px);font-weight:900;box-shadow:0 5px 0 #2368ad}.memory-card.open,.memory-card.matched{background:linear-gradient(145deg,#a9f0d0,#43bd8a)}.memory-card.matched{opacity:.7}
-.snake-frame{display:block;width:100%;height:calc(100dvh - 100px);min-height:550px;border:0;border-radius:16px;background:#081c15}
-@media(max-width:700px){.topbar{height:62px;padding:0 4%;gap:11px}.brand{font-size:18px}.nav{display:none}.search{font-size:12px;padding:10px 12px 10px 38px}.hero-wrap{width:92%;margin:18px auto 25px}.hero{min-height:235px;padding:27px 22px;border-radius:23px}.hero-mascot{right:0%;font-size:118px;opacity:.9}.hero h1{font-size:38px;max-width:270px}.hero p{font-size:13px;max-width:225px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cover{height:137px}.cover-emoji{font-size:65px}.card-body{padding:11px}.card-body h3{font-size:14px}.card-body p{font-size:11px;min-height:36px}.snake-layout{grid-template-columns:1fr;gap:8px}.snake-side{max-width:420px;margin:auto}.snake-canvas{width:min(100%,390px)}#game-panel{padding:17px 9px}.memory-grid{gap:8px}.snake-frame{height:calc(100dvh - 90px);min-height:500px}}
-@media(max-width:380px){.brand{font-size:16px}.hero h1{font-size:33px}.cover{height:120px}.cover-emoji{font-size:57px}.card-body p{font-size:10px}}
+:root{
+--bg:#10152b;
+--panel:#1b2340;
+--text:#f6f7ff;
+--muted:#aab4d0;
+--cyan:#54dcff;
+--yellow:#ffd45b;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+min-height:100vh;
+background:radial-gradient(ellipse at 50% -20%,#354b85,#171e3a 48%,#0c1124);
+color:var(--text);
+font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+
+.topbar{
+height:72px;
+padding:0 max(4%,calc((100% - 1240px)/2));
+display:flex;
+align-items:center;
+gap:22px;
+position:sticky;
+top:0;
+z-index:20;
+background:#11182bef;
+border-bottom:1px solid #ffffff16;
+backdrop-filter:blur(16px);
+}
+
+.brand{
+font-weight:1000;
+font-size:23px;
+letter-spacing:-1px;
+color:white;
+white-space:nowrap;
+text-shadow:0 3px 0 #384b83;
+}
+
+.brand span{color:var(--cyan)}
+.brand b{color:var(--yellow);margin-left:4px}
+
+.searchbox{
+flex:1;
+max-width:490px;
+position:relative;
+}
+
+.searchbox:before{
+content:"⌕";
+position:absolute;
+left:15px;
+top:3px;
+font-size:27px;
+color:#9eafd5;
+}
+
+.search{
+width:100%;
+border:1px solid #ffffff20;
+background:#ffffff0d;
+border-radius:15px;
+padding:12px 15px 12px 43px;
+outline:none;
+color:white;
+}
+
+.search::placeholder{color:#9eabc9}
+
+.search:focus{
+border-color:var(--cyan);
+box-shadow:0 0 0 3px #54dcff20;
+}
+
+.nav{margin-left:auto}
+
+.nav a{
+font-size:13px;
+font-weight:900;
+color:#d7e5ff;
+text-decoration:none;
+}
+
+.hero-wrap{
+max-width:1240px;
+width:92%;
+margin:28px auto 34px;
+}
+
+.hero{
+min-height:320px;
+border-radius:30px;
+position:relative;
+overflow:hidden;
+padding:44px 5%;
+display:flex;
+align-items:center;
+background:linear-gradient(115deg,#2359a8,#5847a5 52%,#a34383);
+border:1px solid #ffffff35;
+box-shadow:0 18px 0 #090e20,0 25px 55px #0008;
+}
+
+.hero:before{
+content:"";
+position:absolute;
+width:380px;
+height:380px;
+border-radius:50%;
+right:8%;
+top:-160px;
+background:#ffffff18;
+box-shadow:0 0 0 35px #ffffff0c,0 0 0 75px #ffffff08;
+}
+
+.hero:after{
+content:"";
+position:absolute;
+width:240px;
+height:240px;
+border-radius:50%;
+right:27%;
+bottom:-190px;
+background:#54dcff30;
+}
+
+.hero-copy{
+position:relative;
+z-index:2;
+max-width:600px;
+}
+
+.kicker{
+display:inline-block;
+padding:8px 13px;
+background:#10152b55;
+border:1px solid #ffffff55;
+border-radius:999px;
+color:#bdf5ff;
+font-size:11px;
+font-weight:1000;
+letter-spacing:1.6px;
+}
+
+.hero h1{
+font-size:clamp(36px,5.5vw,66px);
+line-height:.98;
+letter-spacing:-2.5px;
+color:white;
+margin:16px 0 12px;
+text-shadow:0 5px 0 #202b5b;
+}
+
+.hero p{
+color:#f1edff;
+font-weight:750;
+font-size:clamp(14px,2vw,18px);
+max-width:440px;
+line-height:1.55;
+}
+
+.hero-cta{
+border:0;
+border-radius:14px;
+padding:14px 22px;
+background:linear-gradient(#fff0a9,#ffc53e);
+color:#60400d;
+font-weight:1000;
+box-shadow:0 6px 0 #a66a1a;
+margin-top:10px;
+transition:.18s;
+}
+
+.hero-cta:hover{
+transform:translateY(-3px);
+filter:brightness(1.06);
+}
+
+.hero-mascot{
+position:absolute;
+right:9%;
+bottom:-18px;
+font-size:clamp(130px,23vw,220px);
+filter:drop-shadow(0 18px 0 #10152b75);
+animation:bob 3.5s ease-in-out infinite;
+z-index:1;
+}
+
+@keyframes bob{
+50%{transform:translateY(-13px) rotate(4deg)}
+}
+
+main{
+width:92%;
+max-width:1240px;
+margin:auto;
+}
+
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+margin:32px 0 16px;
+}
+
+.section-head h2{
+font-size:27px;
+margin:0;
+color:white;
+letter-spacing:-.5px;
+}
+
+.section-head p{
+font-size:13px;
+color:var(--muted);
+margin:6px 0 0;
+}
+
+.game-grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:21px;
+}
+
+.game-card{
+background:linear-gradient(145deg,#293556,#1a2340);
+border:1px solid #ffffff20;
+border-radius:23px;
+overflow:hidden;
+box-shadow:0 7px 0 #090e20,0 16px 30px #0004;
+transition:transform .2s,box-shadow .2s;
+cursor:pointer;
+}
+
+.game-card:hover{
+transform:translateY(-7px) scale(1.012);
+box-shadow:0 10px 0 #090e20,0 22px 35px #0006;
+}
+
+.cover{
+height:205px;
+position:relative;
+display:grid;
+place-items:center;
+overflow:hidden;
+isolation:isolate;
+}
+
+.cover:before{
+content:"";
+position:absolute;
+width:190px;
+height:190px;
+border-radius:50%;
+background:#ffffff20;
+border:2px solid #ffffff45;
+box-shadow:0 0 0 20px #ffffff0c,0 0 0 40px #ffffff08;
+z-index:-1;
+}
+
+.cover:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,#ffffff20,transparent 48%,#0003);
+z-index:-1;
+}
+
+.cover-emoji{
+position:relative;
+z-index:1;
+font-size:100px;
+filter:drop-shadow(0 12px 0 #10152b66);
+transform:rotate(-8deg);
+transition:.25s;
+}
+
+.game-card:hover .cover-emoji{
+transform:translateY(-7px) rotate(5deg) scale(1.08);
+}
+
+.game-label{
+position:absolute;
+z-index:2;
+left:13px;
+top:13px;
+border-radius:9px;
+padding:7px 10px;
+background:#11182bdc;
+color:#eafaff;
+border:1px solid #ffffff35;
+font-size:10px;
+font-weight:1000;
+letter-spacing:.7px;
+}
+
+.card-body{padding:16px 17px 17px}
+
+.card-body h3{
+font-size:18px;
+margin:0 0 7px;
+color:white;
+}
+
+.card-body p{
+font-size:12px;
+line-height:1.55;
+color:#b2bdd8;
+margin:0;
+}
+
+.card-bottom{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-top:15px;
+}
+
+.tag{
+font-size:10px;
+font-weight:900;
+color:#b8f2ff;
+background:#54dcff18;
+border:1px solid #54dcff30;
+border-radius:8px;
+padding:7px 10px;
+}
+
+.play-pill{
+width:37px;
+height:37px;
+border-radius:12px;
+background:linear-gradient(#fff0a9,#ffc53e);
+color:#65430d;
+display:grid;
+place-items:center;
+box-shadow:0 4px 0 #a66a1a;
+font-size:14px;
+}
+
+.no-result{
+grid-column:1/-1;
+text-align:center;
+background:#202a49;
+padding:32px;
+border-radius:18px;
+color:#b2bdd8;
+border:1px solid #ffffff20;
+}
+
+footer{
+text-align:center;
+color:#8794b7;
+font-size:12px;
+padding:48px 12px 30px;
+}
+
+#game-screen{
+display:none;
+position:fixed;
+inset:0;
+z-index:50;
+overflow:auto;
+padding:calc(12px + env(safe-area-inset-top)) 13px calc(22px + env(safe-area-inset-bottom));
+background:radial-gradient(circle at top,#283e70,#10152b 65%);
+}
+
+.game-toolbar{
+max-width:900px;
+margin:0 auto 13px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.game-toolbar strong{
+color:var(--cyan);
+font-weight:1000;
+}
+
+.exit-btn{
+border:1px solid #ffffff30;
+background:#202a49;
+color:white;
+border-radius:12px;
+padding:10px 14px;
+font-weight:900;
+box-shadow:0 4px 0 #090e20;
+}
+
+#game-panel{
+max-width:900px;
+min-height:490px;
+margin:auto;
+text-align:center;
+background:#1b2340;
+border:1px solid #ffffff24;
+border-radius:25px;
+padding:clamp(14px,4vw,28px);
+box-shadow:0 8px 0 #090e20,0 18px 40px #0005;
+color:white;
+}
+
+.snake-frame{
+display:block;
+width:100%;
+height:calc(100dvh - 100px);
+min-height:550px;
+border:0;
+border-radius:16px;
+background:#081c15;
+}
+
+@media(max-width:700px){
+.topbar{
+height:62px;
+padding:0 4%;
+gap:11px;
+}
+
+.brand{font-size:18px}
+.nav{display:none}
+
+.search{
+font-size:12px;
+padding:10px 12px 10px 38px;
+}
+
+.hero-wrap{
+width:92%;
+margin:18px auto 25px;
+}
+
+.hero{
+min-height:235px;
+padding:27px 22px;
+border-radius:23px;
+}
+
+.hero-mascot{
+right:0%;
+font-size:118px;
+opacity:.9;
+}
+
+.hero h1{
+font-size:38px;
+max-width:270px;
+}
+
+.hero p{
+font-size:13px;
+max-width:225px;
+}
+
+.game-grid{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.cover{height:137px}
+.cover-emoji{font-size:65px}
+
+.card-body{padding:11px}
+.card-body h3{font-size:14px}
+.card-body p{font-size:11px}
+
+#game-panel{padding:17px 9px}
+
+.snake-frame{
+height:calc(100dvh - 90px);
+min-height:500px;
+}
+}
+
+@media(max-width:380px){
+.brand{font-size:16px}
+.hero h1{font-size:33px}
+.cover{height:120px}
+.cover-emoji{font-size:57px}
+.card-body p{font-size:10px}
+}
 </style>
 </head>
+
 <body>
-<header class="topbar"><div class="brand">LOOJCS <span>GAMES</span><b>★</b></div><div class="searchbox"><input class="search" id="search" type="search" placeholder="Tìm trò chơi..." autocomplete="off"></div><nav class="nav"><a href="#games">KHÁM PHÁ</a></nav></header>
-<section class="hero-wrap"><div class="hero"><div class="hero-copy"><span class="kicker">WELCOME TO LOOJCS WORLD</span><h1>GAME HAY NHẤT<br>MỌI THỜI ĐẠI</h1><p>Game hay nhất mọi thời đại của Loojc. Chọn trò chơi yêu thích và bắt đầu cuộc vui!</p><button class="hero-cta" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">KHÁM PHÁ GAME　➜</button></div><div class="hero-mascot">🧑‍🚀</div></div></section>
-<main id="games"><div class="section-head"><div><h2>⭐ Game nổi bật</h2><p>Những trò chơi vui nhộn đang chờ bạn</p></div></div><div class="chip-row"><button class="chip active" data-category="Tất cả">🎮 Tất cả game</button><button class="chip" data-category="Giải trí">⚡ Giải trí</button><button class="chip" data-category="Trí tuệ">🧠 Trí tuệ</button></div><div class="game-grid" id="game-list"></div></main>
-<footer>© 2026 LOOJCS GAMES · MADE FOR FUN ✦</footer>
-<div id="game-screen"><div class="game-toolbar"><strong>★ LOOJCS ARCADE</strong><button class="exit-btn" onclick="closeGame()">✕ THOÁT GAME</button></div><div id="game-panel"></div></div>
+
+<header class="topbar">
+<div class="brand">LOOJCS <span>GAMES</span><b>★</b></div>
+
+<div class="searchbox">
+<input class="search" id="search" type="search"
+placeholder="Tìm trò chơi..." autocomplete="off">
+</div>
+
+<nav class="nav">
+<a href="#games">KHÁM PHÁ</a>
+</nav>
+</header>
+
+<section class="hero-wrap">
+<div class="hero">
+
+<div class="hero-copy">
+<span class="kicker">WELCOME TO LOOJCS WORLD</span>
+
+<h1>GAME HAY NHẤT<br>MỌI THỜI ĐẠI</h1>
+
+<p>Game hay nhất mọi thời đại của Loojc. Chọn trò chơi yêu thích và bắt đầu cuộc vui!</p>
+
+<button class="hero-cta"
+onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+KHÁM PHÁ GAME　➜
+</button>
+</div>
+
+<div class="hero-mascot">🧑‍🚀</div>
+
+</div>
+</section>
+
+<main id="games">
+
+<div class="section-head">
+<div>
+<h2>🐉 Trò chơi của Loojcs</h2>
+<p>Khám phá trò chơi sinh tồn rắn rồng của Loojcs</p>
+</div>
+</div>
+
+<div class="game-grid" id="game-list"></div>
+
+</main>
+
+<footer>
+© 2026 LOOJCS GAMES · MADE FOR FUN ✦
+</footer>
+
+<div id="game-screen">
+
+<div class="game-toolbar">
+<strong>★ LOOJCS ARCADE</strong>
+<button class="exit-btn" onclick="closeGame()">✕ THOÁT GAME</button>
+</div>
+
+<div id="game-panel"></div>
+
+</div>
+
 <script>
 "use strict";
+
 const games=[
-{id:"snake",name:"Snake Block",category:"Giải trí",emoji:"🐉",label:"DRAGON SNAKE",color:"linear-gradient(135deg,#36cda0,#167d9c)",desc:"Rắn và rồng — 5 độ khó, skin và bản đồ đặc biệt!"},
-{id:"tap",name:"Tap Rush",category:"Giải trí",emoji:"⚡",label:"REACTION",color:"linear-gradient(135deg,#ffb15f,#ff6f83)",desc:"Thử tốc độ ngón tay trong thử thách 10 giây."},
-{id:"memory",name:"Memory World",category:"Trí tuệ",emoji:"🧠",label:"PUZZLE",color:"linear-gradient(135deg,#667dff,#a45ce0)",desc:"Lật thẻ, ghi nhớ và tìm đủ 8 cặp giống nhau."}];
-let activeCategory="Tất cả",snakeTimer=null,tapTimer=null,keyHandler=null;
-const list=document.getElementById("game-list"),search=document.getElementById("search");
-function renderGames(){const q=search.value.trim().toLocaleLowerCase("vi"),visible=games.filter(g=>(activeCategory==="Tất cả"||g.category===activeCategory)&&(`${g.name} ${g.desc}`.toLocaleLowerCase("vi").includes(q)));list.innerHTML="";if(!visible.length){list.innerHTML='<div class="no-result">Không tìm thấy game phù hợp.</div>';return}visible.forEach(g=>{const card=document.createElement("article");card.className="game-card";card.tabIndex=0;card.innerHTML=`<div class="cover" style="background:${g.color}"><span class="game-label">${g.label}</span><span class="cover-emoji">${g.emoji}</span></div><div class="card-body"><h3>${g.name}</h3><p>${g.desc}</p><div class="card-bottom"><span class="tag">${g.category}</span><span class="play-pill">▶</span></div></div>`;card.addEventListener("click",()=>openGame(g.id));card.addEventListener("keydown",e=>{if(e.key==="Enter")openGame(g.id)});list.appendChild(card)})}
-search.addEventListener("input",renderGames);document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.category;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));renderGames()}));
-function stopTimers(){clearInterval(snakeTimer);clearInterval(tapTimer);snakeTimer=tapTimer=null;if(keyHandler){window.removeEventListener("keydown",keyHandler);keyHandler=null}}
-function closeGame(){stopTimers();document.getElementById("game-screen").style.display="none";document.getElementById("game-panel").innerHTML=""}
-function openGame(id){stopTimers();const screen=document.getElementById("game-screen"),panel=document.getElementById("game-panel");screen.style.display="block";if(id==="snake"){panel.innerHTML=`<iframe class="snake-frame" src="./snake.html" title="Snake Dragon" allow="fullscreen" loading="eager"></iframe>`;return}if(id==="tap")tapGame();if(id==="memory")memoryGame()}
+{
+id:"snake",
+name:"Snake Block",
+category:"Giải trí",
+emoji:"🐉",
+label:"DRAGON SNAKE",
+color:"linear-gradient(135deg,#36cda0,#167d9c)",
+desc:"Rắn và rồng — 5 độ khó, skin và bản đồ đặc biệt!"
+}
+];
+
+const list=document.getElementById("game-list");
+const search=document.getElementById("search");
+
+function renderGames(){
+
+const q=search.value.trim().toLocaleLowerCase("vi");
+
+const visible=games.filter(g=>
+`${g.name} ${g.desc}`.toLocaleLowerCase("vi").includes(q)
+);
+
+list.innerHTML="";
+
+if(!visible.length){
+list.innerHTML='<div class="no-result">Không tìm thấy game phù hợp.</div>';
+return;
+}
+
+visible.forEach(g=>{
+
+const card=document.createElement("article");
+
+card.className="game-card";
+card.tabIndex=0;
+
+card.innerHTML=`
+<div class="cover" style="background:${g.color}">
+<span class="game-label">${g.label}</span>
+<span class="cover-emoji">${g.emoji}</span>
+</div>
+
+<div class="card-body">
+<h3>${g.name}</h3>
+<p>${g.desc}</p>
+
+<div class="card-bottom">
+<span class="tag">${g.category}</span>
+<span class="play-pill">▶</span>
+</div>
+</div>
+`;
+
+card.addEventListener("click",()=>openGame(g.id));
+
+card.addEventListener("keydown",e=>{
+if(e.key==="Enter")openGame(g.id);
+});
+
+list.appendChild(card);
+
+});
+
+}
+
+search.addEventListener("input",renderGames);
+
+function openGame(id){
+
+const screen=document.getElementById("game-screen");
+const panel=document.getElementById("game-panel");
+
+screen.style.display="block";
+
+if(id==="snake"){
+
+panel.innerHTML=`
+<iframe
+class="snake-frame"
+src="./snake.html"
+title="Snake Dragon"
+allow="fullscreen"
+loading="eager">
+</iframe>
+`;
+
+}
+
+}
+
+function closeGame(){
+
+document.getElementById("game-screen").style.display="none";
+document.getElementById("game-panel").innerHTML="";
+
+}
+
 renderGames();
-function tapGame(){const p=document.getElementById("game-panel");p.innerHTML=`<h2>⚡ Tap Rush</h2><p class="sub">Chạm vào nút càng nhanh càng tốt trong 10 giây!</p><div class="stat">ĐIỂM <b id="tap-score">0</b></div><div class="stat">THỜI GIAN <b id="tap-time">10</b>s</div><div style="padding:25px 0"><button class="tap-target" id="tap-target" disabled>GO!</button></div><p class="sub" id="tap-message">Nhấn BẮT ĐẦU để thử tốc độ của bạn.</p><button class="action-btn" id="tap-start">▶ BẮT ĐẦU</button>`;let score=0,time=10,running=false;const t=document.getElementById("tap-target"),s=document.getElementById("tap-start");s.onclick=()=>{clearInterval(tapTimer);score=0;time=10;running=true;t.disabled=false;t.textContent="TAP!";s.disabled=true;s.textContent="ĐANG CHƠI...";document.getElementById("tap-score").textContent="0";document.getElementById("tap-time").textContent="10";tapTimer=setInterval(()=>{time--;document.getElementById("tap-time").textContent=time;if(time<=0){clearInterval(tapTimer);running=false;t.disabled=true;t.textContent="DONE";s.disabled=false;s.textContent="↻ CHƠI LẠI";document.getElementById("tap-message").textContent=`🏆 Bạn chạm được ${score} lần trong 10 giây!`}},1000)};t.onclick=()=>{if(running){score++;document.getElementById("tap-score").textContent=score}}}
-function memoryGame(){const p=document.getElementById("game-panel");p.innerHTML=`<h2>🧠 Memory World</h2><p class="sub">Lật thẻ và tìm đủ 8 cặp biểu tượng giống nhau.</p><div class="stat">LƯỢT ĐI <b id="memory-moves">0</b></div><div class="stat">ĐÃ GHÉP <b id="memory-pairs">0/8</b></div><div class="memory-grid" id="memory-grid"></div><p class="sub" id="memory-message">Chọn hai thẻ để tìm cặp giống nhau.</p><button class="action-btn" id="memory-restart">↻ CHƠI LẠI</button>`;const icons=["🍓","🍋","🍇","🍉","🍒","🥝","🍍","🥑"],cards=[...icons,...icons].sort(()=>Math.random()-.5),grid=document.getElementById("memory-grid");let first=null,locked=false,moves=0,pairs=0;cards.forEach(icon=>{const b=document.createElement("button");b.className="memory-card";b.textContent="?";b.onclick=()=>{if(locked||b.dataset.matched||b===first)return;b.textContent=icon;b.classList.add("open");if(!first){first=b;return}moves++;document.getElementById("memory-moves").textContent=moves;if(first.textContent===b.textContent){[first,b].forEach(x=>{x.dataset.matched="1";x.disabled=true;x.classList.remove("open");x.classList.add("matched")});first=null;pairs++;document.getElementById("memory-pairs").textContent=`${pairs}/8`;if(pairs===8)document.getElementById("memory-message").textContent=`🏆 Xuất sắc! Bạn tìm đủ 8 cặp sau ${moves} lượt!`}else{locked=true;let prev=first;first=null;setTimeout(()=>{prev.textContent="?";b.textContent="?";prev.classList.remove("open");b.classList.remove("open");locked=false},750)}};grid.appendChild(b)});document.getElementById("memory-restart").onclick=memoryGame}
 </script>
+
 </body>
 </html>
