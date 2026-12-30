@@ -1,191 +1,240 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loojcs Games - Play Free Games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101a32">
+<title>Loojcs Games — Play, Create, Have Fun!</title>
 <style>
+:root{
+ --ink:#17233b;--muted:#66738b;--blue:#55b9ff;--blue2:#2687e8;--yellow:#ffcf55;
+ --green:#65dba0;--pink:#ff83b5;--purple:#a98aff;--paper:#f4f7ff;--white:#fff;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101522;color:white;font-family:Arial,sans-serif}
-header{height:65px;background:#192235;display:flex;align-items:center;padding:0 5%;gap:25px;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:900;color:#ffbd35;white-space:nowrap}
-.logo span{color:#fff}
-.search{flex:1;max-width:480px;background:#28354d;border:0;border-radius:25px;padding:13px 18px;color:white;font-size:15px;outline:none}
-.search::placeholder{color:#b9c3d3}
-nav{display:flex;gap:18px}
-nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
-.hero{margin:25px auto;width:90%;max-width:1200px;min-height:210px;border-radius:20px;padding:35px;background:linear-gradient(120deg,#ff8a00,#ffbd35 55%,#ffdf76);color:#182033;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
-.hero h1{font-size:38px;margin:0 0 12px}
-.hero p{font-size:16px;font-weight:bold}
-.hero .emoji{font-size:100px}
-.playbtn{border:0;background:#172238;color:white;padding:13px 24px;border-radius:25px;font-weight:bold;font-size:15px;cursor:pointer}
-main{max-width:1200px;width:90%;margin:auto}
-.section-title{font-size:23px;margin:30px 0 18px}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.cat{border:0;background:#26334a;color:white;padding:10px 17px;border-radius:20px;cursor:pointer}
-.cat.active,.cat:hover{background:#ffb52e;color:#172033;font-weight:bold}
-.games{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-.game{background:#202c40;border-radius:15px;overflow:hidden;cursor:pointer;transition:.2s}
-.game:hover{transform:translateY(-5px);box-shadow:0 8px 25px #0006}
-.cover{height:145px;display:flex;align-items:center;justify-content:center;font-size:65px}
-.game-info{padding:13px}
-.game-info h3{margin:0 0 7px;font-size:16px}
-.game-info p{margin:0;color:#aebbd0;font-size:12px}
-.tag{display:inline-block;margin-top:10px;background:#34435c;padding:5px 9px;border-radius:8px;font-size:11px}
-footer{text-align:center;color:#8290a8;padding:35px 10px;margin-top:35px}
-#screen{display:none;position:fixed;inset:0;background:#101522;z-index:10;overflow:auto;padding:15px}
-.game-top{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto 15px}
-.game-top button{background:#26334a;color:white;border:0;padding:11px 17px;border-radius:12px;font-weight:bold}
-#gameArea{max-width:900px;margin:auto;text-align:center;background:#1b273b;border-radius:18px;padding:20px;min-height:400px}
-#gameArea h2{margin-top:5px}
-#gameArea button{cursor:pointer}
-#snakeCanvas{background:#0b1720;border:3px solid #35465d;border-radius:10px;max-width:100%;touch-action:none}
-.bigbutton{background:#ffb52e;color:#172033;border:0;border-radius:14px;padding:15px 28px;font-size:18px;font-weight:bold;margin:12px}
-.memory{display:grid;grid-template-columns:repeat(4,65px);gap:9px;justify-content:center;margin:20px auto}
-.tile{width:65px;height:65px;background:#34435c;border:0;border-radius:10px;font-size:30px;color:white}
-@media(max-width:750px){.games{grid-template-columns:repeat(2,1fr)}header{gap:10px;padding:0 3%}nav{display:none}.hero{padding:23px;min-height:175px}.hero h1{font-size:28px}.hero .emoji{font-size:65px}.cover{height:120px}}
-@media(max-width:390px){.games{gap:10px}.cover{height:105px;font-size:50px}.game-info{padding:10px}.memory{grid-template-columns:repeat(4,55px)}.tile{width:55px;height:55px}}
+html{scroll-behavior:smooth}
+body{margin:0;background:#edf3ff;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{height:72px;padding:0 max(4%,calc((100% - 1240px)/2));display:flex;align-items:center;gap:22px;background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 5px 20px #20365c12}
+.brand{font-weight:1000;font-size:23px;letter-spacing:-1.2px;color:#267bd4;white-space:nowrap;text-shadow:0 2px 0 #d4eaff}
+.brand span{color:#17233b}
+.brand b{color:#ffad31}
+.searchbox{flex:1;max-width:490px;position:relative}
+.searchbox:before{content:"⌕";position:absolute;left:15px;top:3px;font-size:27px;color:#8292aa}
+.search{width:100%;border:2px solid #e3eaf6;background:#f4f7fc;border-radius:15px;padding:12px 15px 12px 43px;outline:none;color:#20304b}
+.search:focus{border-color:#62b8ff;background:#fff;box-shadow:0 0 0 4px #62b8ff22}
+.nav{margin-left:auto;display:flex;gap:22px}
+.nav a{font-size:13px;font-weight:900;color:#53617a;text-decoration:none}
+.nav a:hover{color:#2387e8}
+.hero-wrap{max-width:1240px;width:92%;margin:27px auto 30px}
+.hero{min-height:290px;border-radius:30px;position:relative;overflow:hidden;padding:44px 5%;display:flex;align-items:center;background:linear-gradient(115deg,#4db7ff 0%,#7e9cff 53%,#b68aff 100%);box-shadow:0 12px 0 #d3ddf1,0 20px 35px #4c6d9b25;border:4px solid #fff}
+.hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:8%;top:-155px;background:#ffffff25;box-shadow:0 0 0 35px #ffffff13,0 0 0 75px #ffffff0c}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:35%;bottom:-125px;background:#ffe28b66}
+.hero-copy{position:relative;z-index:2;max-width:570px}
+.kicker{display:inline-block;padding:7px 12px;background:#ffffff38;border:1px solid #ffffff75;border-radius:999px;color:#fff;font-size:11px;font-weight:1000;letter-spacing:1.5px}
+.hero h1{font-size:clamp(36px,5vw,62px);line-height:.98;letter-spacing:-2px;color:white;margin:15px 0 12px;text-shadow:0 4px 0 #397ec7,0 7px 15px #24538b55}
+.hero p{color:#f4f8ff;font-weight:650;font-size:15px;max-width:390px;text-shadow:0 1px 3px #32639b66}
+.hero-cta{border:0;border-radius:14px;padding:14px 22px;background:linear-gradient(#fff2b8,#ffc94b);color:#684313;font-weight:1000;box-shadow:0 6px 0 #d18b24,0 10px 18px #264b8255;margin-top:9px}
+.hero-cta:active{transform:translateY(4px);box-shadow:0 2px 0 #d18b24}
+.hero-mascot{position:absolute;z-index:1;right:9%;bottom:-10px;font-size:clamp(120px,21vw,205px);filter:drop-shadow(0 16px 0 #385b9850) drop-shadow(0 20px 15px #25416d50);transform:rotate(-7deg);animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-13px) rotate(5deg)}}
+main{width:92%;max-width:1240px;margin:auto}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:27px 0 14px}
+.section-head h2{font-size:25px;margin:0;letter-spacing:-.7px;color:#20304b}
+.section-head p{font-size:12px;color:#7c8ba4;margin:5px 0 0}
+.chip-row{display:flex;gap:9px;overflow:auto;padding:4px 2px 17px;scrollbar-width:none}
+.chip{border:2px solid #dce5f3;background:#fff;color:#64728a;border-radius:12px;padding:9px 15px;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #d8e1ef}
+.chip.active,.chip:hover{background:#ffcf55;color:#684313;border-color:#f2b839;box-shadow:0 3px 0 #d18b24}
+.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.game-card{background:#fff;border:2px solid #e1e9f5;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 #d7e1f0,0 12px 25px #3b5a8510;transition:transform .18s,box-shadow .18s;cursor:pointer;min-width:0}
+.game-card:hover{transform:translateY(-6px);box-shadow:0 10px 0 #d7e1f0,0 20px 32px #3b5a8520}
+.game-card:active{transform:translateY(2px);box-shadow:0 3px 0 #d7e1f0}
+.cover{height:190px;position:relative;display:grid;place-items:center;overflow:hidden}
+.cover:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;box-shadow:0 0 0 20px #ffffff12,0 0 0 42px #ffffff0c}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#13234430,transparent 60%)}
+.cover-emoji{position:relative;z-index:1;font-size:91px;filter:drop-shadow(0 9px 0 #263c6b44) drop-shadow(0 14px 12px #263c6b55);transform:rotate(-7deg);transition:transform .25s}
+.game-card:hover .cover-emoji{transform:translateY(-8px) rotate(5deg) scale(1.08)}
+.game-label{position:absolute;z-index:2;left:13px;top:13px;border-radius:9px;padding:6px 9px;background:#ffffffdb;color:#34435c;font-size:10px;font-weight:1000;letter-spacing:.7px}
+.card-body{padding:15px 16px 16px}
+.card-body h3{font-size:17px;margin:0 0 6px;color:#24334e}
+.card-body p{font-size:12px;line-height:1.5;color:#7b879c;margin:0;min-height:36px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:13px}
+.tag{font-size:10px;font-weight:900;color:#3474b7;background:#eaf5ff;border-radius:8px;padding:6px 9px}
+.play-pill{width:34px;height:34px;border-radius:11px;background:#ffcf55;color:#67430d;display:grid;place-items:center;box-shadow:0 3px 0 #d18b24;font-size:13px}
+.no-result{grid-column:1/-1;text-align:center;background:white;padding:30px;border-radius:18px;color:#7c8ba4}
+footer{text-align:center;color:#8491a6;font-size:12px;padding:43px 12px 30px}
+#game-screen{display:none;position:fixed;inset:0;z-index:50;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 13px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(circle at top,#d9eaff,#edf3ff 58%)}
+.game-toolbar{max-width:900px;margin:0 auto 13px;display:flex;justify-content:space-between;align-items:center}
+.game-toolbar strong{color:#287ed0;font-weight:1000;letter-spacing:.8px}
+.exit-btn{border:2px solid #dce5f3;background:#fff;color:#44536c;border-radius:12px;padding:10px 14px;font-weight:900;box-shadow:0 3px 0 #d7e1ef}
+#game-panel{max-width:900px;min-height:490px;margin:auto;text-align:center;background:#fff;border:3px solid #dce7f6;border-radius:25px;padding:clamp(16px,4vw,30px);box-shadow:0 8px 0 #d7e1ef,0 18px 40px #39577d20}
+#game-panel h2{margin:0 0 5px;font-size:27px;color:#253652}
+.sub{margin:0 0 17px;color:#8491a6;font-size:13px}
+.stat{display:inline-flex;align-items:center;gap:7px;margin:4px;padding:9px 13px;background:#f1f6ff;border:1px solid #dce7f6;border-radius:11px;color:#71809a;font-size:11px;font-weight:900}
+.stat b{font-size:17px;color:#287ed0}
+.action-btn{border:0;border-radius:12px;padding:12px 19px;background:linear-gradient(#fff0a8,#ffc94b);color:#684313;font-weight:1000;box-shadow:0 5px 0 #d18b24;margin:7px}
+.action-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d18b24}
+#snake-canvas{display:block;width:min(100%,420px);height:auto;aspect-ratio:1;margin:14px auto;border-radius:17px;border:4px solid #b5d8ec;background:#132b3d;box-shadow:0 6px 0 #8eb8d3,0 12px 22px #1e476522;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);gap:8px;justify-content:center;margin:14px auto}
+.dpad button{border:0;border-radius:12px;background:linear-gradient(#75c8ff,#338ee0);color:white;font-size:20px;font-weight:1000;box-shadow:0 5px 0 #2368ad;padding:10px}
+.dpad button:active{transform:translateY(3px);box-shadow:0 2px 0 #2368ad}
+.dpad .blank{visibility:hidden}
+.tap-target{width:min(220px,65vw);aspect-ratio:1;border-radius:50%;border:8px solid #fff;background:radial-gradient(circle at 32% 25%,#fff6b7,#ffcf55 48%,#ff9d38 80%);box-shadow:0 0 0 8px #ffcf5540,0 9px 0 #d18b24,0 18px 28px #a56c2b30;color:#714411;font-size:35px;font-weight:1000;transition:transform .08s}
+.tap-target:active{transform:scale(.93) translateY(3px);box-shadow:0 4px 0 #d18b24}
+.tap-target:disabled{opacity:.55}
+.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(50px,78px));gap:10px;justify-content:center;margin:22px auto}
+.memory-card{aspect-ratio:1;border:0;border-radius:14px;background:linear-gradient(145deg,#83caff,#388fe0);color:white;font-size:clamp(25px,6vw,36px);font-weight:900;box-shadow:0 5px 0 #2368ad,0 8px 14px #315a8c25;transition:transform .15s,background .15s}
+.memory-card:active{transform:translateY(3px);box-shadow:0 2px 0 #2368ad}
+.memory-card.open,.memory-card.matched{background:linear-gradient(145deg,#a9f0d0,#43bd8a);box-shadow:0 5px 0 #25845c}
+.memory-card.matched{opacity:.7}
+@media(max-width:700px){
+ .topbar{height:62px;padding:0 4%;gap:11px}.brand{font-size:18px}.nav{display:none}.search{font-size:12px;padding:10px 12px 10px 38px}
+ .hero-wrap{width:92%;margin:18px auto 25px}.hero{min-height:220px;padding:27px 22px;border-radius:23px}.hero-mascot{right:1%;font-size:118px;opacity:.9}.hero h1{font-size:39px}.hero p{font-size:13px;max-width:225px}
+ main{width:92%}.section-head h2{font-size:21px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cover{height:132px}.cover-emoji{font-size:62px}.card-body{padding:11px}.card-body h3{font-size:14px}.card-body p{font-size:11px;min-height:34px}.play-pill{width:30px;height:30px}
+ #game-panel{min-height:440px;padding:19px 10px}.game-toolbar{padding:0 2px}.memory-grid{gap:8px}
+}
+@media(max-width:370px){.game-grid{gap:9px}.cover{height:112px}.cover-emoji{font-size:54px}.card-body{padding:9px}.card-body h3{font-size:13px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">LOOJCS<span> GAMES</span></div>
-<input class="search" id="search" placeholder="🔍 Tìm kiếm trò chơi..." oninput="render()">
-<nav><a href="#">Trang chủ</a><a href="#games">Trò chơi</a></nav>
+<header class="topbar">
+ <div class="brand">LOOJCS <span>GAMES</span><b>★</b></div>
+ <div class="searchbox"><input class="search" id="search" type="search" placeholder="Tìm trò chơi..." autocomplete="off"></div>
+ <nav class="nav"><a href="#games">KHÁM PHÁ</a></nav>
 </header>
-
-<section class="hero">
-<div>
-<h1>PLAY. HAVE FUN.</h1>
-<p>Khám phá thế giới trò chơi miễn phí!</p>
-<button class="playbtn" onclick="document.getElementById('games').scrollIntoView()">CHƠI NGAY →</button>
-</div>
-<div class="emoji">🎮</div>
+<section class="hero-wrap">
+ <div class="hero">
+  <div class="hero-copy">
+   <span class="kicker">WELCOME TO LOOJCS WORLD</span>
+   <h1>PLAY BIG.<br>HAVE FUN!</h1>
+   <p>Thế giới game mini đầy màu sắc. Chọn game yêu thích và bắt đầu cuộc vui!</p>
+   <button class="hero-cta" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">KHÁM PHÁ GAME　➜</button>
+  </div>
+  <div class="hero-mascot" aria-hidden="true">🧑‍🚀</div>
+ </div>
 </section>
-
 <main id="games">
-<h2 class="section-title">🔥 Khám phá trò chơi</h2>
-<div class="categories">
-<button class="cat active" onclick="filter('Tất cả',this)">Tất cả</button>
-<button class="cat" onclick="filter('Hành động',this)">⚔️ Hành động</button>
-<button class="cat" onclick="filter('Giải trí',this)">🎯 Giải trí</button>
-<button class="cat" onclick="filter('Trí tuệ',this)">🧠 Trí tuệ</button>
-</div>
-<div class="games" id="gameList"></div>
+ <div class="section-head"><div><h2>⭐ Game nổi bật</h2><p>Những trò chơi vui nhộn đang chờ bạn</p></div></div>
+ <div class="chip-row">
+  <button class="chip active" data-category="Tất cả">🎮 Tất cả game</button>
+  <button class="chip" data-category="Giải trí">⚡ Giải trí</button>
+  <button class="chip" data-category="Trí tuệ">🧠 Trí tuệ</button>
+ </div>
+ <div class="game-grid" id="game-list"></div>
 </main>
-
-<footer>© 2026 Loojcs Games · Chơi game miễn phí mỗi ngày 🎮</footer>
-
-<div id="screen">
-<div class="game-top">
-<strong style="color:#ffbd35;font-size:20px">LOOJCS GAMES</strong>
-<button onclick="closeGame()">✕ Đóng game</button>
+<footer>© 2026 LOOJCS GAMES · MADE FOR FUN ✦</footer>
+<div id="game-screen">
+ <div class="game-toolbar"><strong>★ LOOJCS ARCADE</strong><button class="exit-btn" onclick="closeGame()">✕ THOÁT GAME</button></div>
+ <div id="game-panel"></div>
 </div>
-<div id="gameArea"></div>
-</div>
-
 <script>
+"use strict";
 const games=[
-{id:'snake',name:'Snake Classic',cat:'Giải trí',emoji:'🐍',bg:'linear-gradient(135deg,#126b45,#27c77b)',desc:'Điều khiển rắn ăn mồi và lớn lên.'},
-{id:'click',name:'Speed Challenge',cat:'Giải trí',emoji:'⚡',bg:'linear-gradient(135deg,#d94b22,#ffbd35)',desc:'Thử thách tốc độ bấm của bạn.'},
-{id:'memory',name:'Memory Match',cat:'Trí tuệ',emoji:'🧠',bg:'linear-gradient(135deg,#5335a5,#a66aff)',desc:'Tìm những cặp hình giống nhau.'}
+ {id:"snake",name:"Snake Block",category:"Giải trí",emoji:"🐍",label:"ARCADE",color:"linear-gradient(135deg,#61d6a0,#1c9f9a)",desc:"Điều khiển chú rắn ăn thức ăn và lớn dần!"},
+ {id:"tap",name:"Tap Rush",category:"Giải trí",emoji:"⚡",label:"REACTION",color:"linear-gradient(135deg,#ffb15f,#ff6f83)",desc:"Thử tốc độ ngón tay trong thử thách 10 giây."},
+ {id:"memory",name:"Memory World",category:"Trí tuệ",emoji:"🧠",label:"PUZZLE",color:"linear-gradient(135deg,#8f9cff,#b88bea)",desc:"Lật thẻ, ghi nhớ và tìm đủ 8 cặp giống nhau."}
 ];
-let category='Tất cả';
-function render(){
-let q=document.getElementById('search').value.toLowerCase();
-document.getElementById('gameList').innerHTML=games.filter(g=>(category==='Tất cả'||g.cat===category)&&(g.name.toLowerCase().includes(q)||g.desc.toLowerCase().includes(q))).map(g=>`
-<div class="game" onclick="openGame('${g.id}')">
-<div class="cover" style="background:${g.bg}">${g.emoji}</div>
-<div class="game-info"><h3>${g.name}</h3><p>${g.desc}</p><span class="tag">${g.cat}</span></div>
-</div>`).join('')||'<p>Không tìm thấy trò chơi.</p>';
+let activeCategory="Tất cả",snakeTimer=null,tapTimer=null,keyHandler=null;
+const list=document.getElementById("game-list");
+const search=document.getElementById("search");
+function renderGames(){
+ const q=search.value.trim().toLocaleLowerCase("vi");
+ const visible=games.filter(g=>(activeCategory==="Tất cả"||g.category===activeCategory)&&(`${g.name} ${g.desc}`.toLocaleLowerCase("vi").includes(q)));
+ list.innerHTML="";
+ if(!visible.length){list.innerHTML='<div class="no-result">Không tìm thấy game phù hợp. Thử từ khóa khác nhé!</div>';return;}
+ visible.forEach(g=>{
+  const card=document.createElement("article");card.className="game-card";card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Chơi "+g.name);
+  card.innerHTML=`<div class="cover" style="background:${g.color}"><span class="game-label">${g.label}</span><span class="cover-emoji">${g.emoji}</span></div><div class="card-body"><h3>${g.name}</h3><p>${g.desc}</p><div class="card-bottom"><span class="tag">${g.category}</span><span class="play-pill">▶</span></div></div>`;
+  card.addEventListener("click",()=>openGame(g.id));card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openGame(g.id);}});
+  list.appendChild(card);
+ });
 }
-function filter(c,b){category=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
-function closeGame(){document.getElementById('screen').style.display='none';stopSnake()}
-function openGame(id){
-document.getElementById('screen').style.display='block';
-if(id==='snake')snakeGame();
-if(id==='click')clickGame();
-if(id==='memory')memoryGame();
-}
-render();
+search.addEventListener("input",renderGames);
+document.querySelectorAll(".chip").forEach(btn=>btn.addEventListener("click",()=>{
+ activeCategory=btn.dataset.category;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===btn));renderGames();
+}));
+function stopTimers(){clearInterval(snakeTimer);clearInterval(tapTimer);snakeTimer=null;tapTimer=null;if(keyHandler){window.removeEventListener("keydown",keyHandler);keyHandler=null;}}
+function closeGame(){stopTimers();document.getElementById("game-screen").style.display="none";}
+function openGame(id){stopTimers();document.getElementById("game-screen").style.display="block";if(id==="snake")snakeGame();if(id==="tap")tapGame();if(id==="memory")memoryGame();}
+renderGames();
 
-let snakeTimer=null;
-function stopSnake(){clearInterval(snakeTimer);snakeTimer=null}
 function snakeGame(){
-stopSnake();
-document.getElementById('gameArea').innerHTML=`
-<h2>🐍 Snake Classic</h2>
-<p>Điều khiển rắn ăn thức ăn. Dùng phím mũi tên hoặc nút bên dưới.</p>
-<p>Điểm: <b id="score">0</b></p>
-<canvas id="snakeCanvas" width="320" height="320"></canvas>
-<div style="margin-top:12px">
-<button class="bigbutton" onclick="snakeDir(0,-1)">⬆️</button><br>
-<button class="bigbutton" onclick="snakeDir(-1,0)">⬅️</button>
-<button class="bigbutton" onclick="snakeDir(0,1)">⬇️</button>
-<button class="bigbutton" onclick="snakeDir(1,0)">➡️</button>
-</div>
-<button class="bigbutton" onclick="snakeGame()">Chơi lại</button>`;
-let c=document.getElementById('snakeCanvas'),ctx=c.getContext('2d');
-let s=[{x:8,y:8},{x:7,y:8},{x:6,y:8}],d={x:1,y:0},food={x:13,y:8},score=0,dead=false;
-function draw(){
-ctx.fillStyle='#0b1720';ctx.fillRect(0,0,320,320);
-ctx.fillStyle='#ffbd35';ctx.fillRect(food.x*20,food.y*20,18,18);
-s.forEach((p,i)=>{ctx.fillStyle=i?'#29c978':'#a4ff5c';ctx.fillRect(p.x*20,p.y*20,18,18)});
-}
-function tick(){
-if(dead)return;
-let h={x:s[0].x+d.x,y:s[0].y+d.y};
-if(h.x<0||h.y<0||h.x>=16||h.y>=16||s.some(p=>p.x===h.x&&p.y===h.y)){
-dead=true;stopSnake();alert('Game Over! Điểm của bạn: '+score);return;
-}
-s.unshift(h);
-if(h.x===food.x&&h.y===food.y){score+=10;document.getElementById('score').textContent=score;food={x:Math.floor(Math.random()*16),y:Math.floor(Math.random()*16)}}
-else s.pop();
-draw();
-}
-window.snakeDir=(x,y)=>{if(x!==-d.x||y!==-d.y)d={x,y}};
-window.onkeydown=e=>{if(document.getElementById('screen').style.display==='block'){if(e.key==='ArrowUp')snakeDir(0,-1);if(e.key==='ArrowDown')snakeDir(0,1);if(e.key==='ArrowLeft')snakeDir(-1,0);if(e.key==='ArrowRight')snakeDir(1,0)}};
-draw();snakeTimer=setInterval(tick,150);
+ const panel=document.getElementById("game-panel");
+ panel.innerHTML=`<h2>🐍 Snake Block</h2><p class="sub">Ăn những viên năng lượng và đừng để đâm vào chính mình!</p>
+ <div class="stat">ĐIỂM <b id="snake-score">0</b></div><div class="stat">KỶ LỤC <b id="snake-best">0</b></div>
+ <canvas id="snake-canvas" width="420" height="420" aria-label="Bản đồ trò chơi rắn"></canvas>
+ <div class="dpad"><button class="blank">•</button><button data-dir="up">▲</button><button class="blank">•</button><button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button></div>
+ <button class="action-btn" id="snake-restart">↻ CHƠI LẠI</button><p class="sub" id="snake-message">Vuốt trên bảng hoặc dùng các nút điều khiển.</p>`;
+ const canvas=document.getElementById("snake-canvas"),ctx=canvas.getContext("2d"),cell=21,count=20;
+ let snake=[{x:9,y:10},{x:8,y:10},{x:7,y:10}],dir={x:1,y:0},next={x:1,y:0},food={x:14,y:10},score=0,dead=false;
+ let best=Number(localStorage.getItem("loojcs-snake-best")||0);document.getElementById("snake-best").textContent=best;
+ function placeFood(){do{food={x:Math.floor(Math.random()*count),y:Math.floor(Math.random()*count)}}while(snake.some(p=>p.x===food.x&&p.y===food.y));}
+ function draw(){
+  ctx.fillStyle="#132b3d";ctx.fillRect(0,0,420,420);
+  for(let y=0;y<count;y++)for(let x=0;x<count;x++){ctx.fillStyle=(x+y)%2===0?"#18384b":"#153346";ctx.fillRect(x*cell,y*cell,cell,cell);}
+  ctx.save();ctx.shadowBlur=19;ctx.shadowColor="#ffcf55";ctx.fillStyle="#ffcf55";ctx.beginPath();ctx.arc(food.x*cell+10.5,food.y*cell+10.5,7,0,Math.PI*2);ctx.fill();ctx.restore();
+  snake.forEach((p,i)=>{ctx.save();ctx.shadowBlur=i?7:16;ctx.shadowColor="#65e3ae";ctx.fillStyle=i?"#39c98d":"#a5ffd1";ctx.beginPath();ctx.roundRect(p.x*cell+2,p.y*cell+2,17,17,6);ctx.fill();ctx.restore();});
+  const h=snake[0];ctx.fillStyle="#173c37";ctx.beginPath();ctx.arc(h.x*cell+7,h.y*cell+8,1.8,0,7);ctx.arc(h.x*cell+14,h.y*cell+8,1.8,0,7);ctx.fill();
+ }
+ function tick(){
+  if(dead)return;dir=next;const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  const eating=head.x===food.x&&head.y===food.y;
+  const body=eating?snake:snake.slice(0,-1);
+  if(head.x<0||head.y<0||head.x>=count||head.y>=count||body.some(p=>p.x===head.x&&p.y===head.y)){
+   dead=true;stopTimers();document.getElementById("snake-message").textContent=`💥 Hết lượt! Bạn đạt ${score} điểm. Nhấn Chơi lại nhé.`;return;
+  }
+  snake.unshift(head);
+  if(eating){score+=10;document.getElementById("snake-score").textContent=score;if(score>best){best=score;localStorage.setItem("loojcs-snake-best",String(best));document.getElementById("snake-best").textContent=best;}placeFood();}else snake.pop();
+  draw();
+ }
+ function change(x,y){if(x!==-dir.x||y!==-dir.y)next={x,y};}
+ document.querySelectorAll("[data-dir]").forEach(b=>b.addEventListener("click",()=>{const dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};change(...dirs[b.dataset.dir]);}));
+ keyHandler=e=>{const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};if(dirs[e.key]){e.preventDefault();change(...dirs[e.key]);}};window.addEventListener("keydown",keyHandler);
+ let sx=0,sy=0;canvas.addEventListener("touchstart",e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
+ canvas.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>18){if(Math.abs(dx)>Math.abs(dy))change(Math.sign(dx),0);else change(0,Math.sign(dy));}},{passive:true});
+ document.getElementById("snake-restart").addEventListener("click",()=>{stopTimers();snakeGame();});
+ draw();snakeTimer=setInterval(tick,125);
 }
 
-function clickGame(){
-document.getElementById('gameArea').innerHTML=`
-<h2>⚡ Speed Challenge</h2>
-<p>Bấm nút càng nhiều càng tốt trong 10 giây!</p>
-<h1 id="clickScore" style="font-size:55px;color:#ffbd35">0</h1>
-<h3 id="timeLeft">10 giây</h3>
-<button class="bigbutton" id="clickBtn">BẮT ĐẦU</button>
-<p id="clickMsg">Sẵn sàng chưa?</p>`;
-let score=0,time=10,started=false,timer=null,btn=document.getElementById('clickBtn');
-btn.onclick=()=>{
-if(!started){started=true;score=0;time=10;btn.textContent='BẤM THẬT NHANH!';timer=setInterval(()=>{time--;document.getElementById('timeLeft').textContent=time+' giây';if(time<=0){clearInterval(timer);started=false;btn.textContent='CHƠI LẠI';document.getElementById('clickMsg').textContent='Kết quả: '+score+' lần bấm!'}},1000);return}
-score++;document.getElementById('clickScore').textContent=score;
-};
+function tapGame(){
+ const panel=document.getElementById("game-panel");
+ panel.innerHTML=`<h2>⚡ Tap Rush</h2><p class="sub">Chạm vào nút càng nhanh càng tốt trong 10 giây!</p>
+ <div class="stat">ĐIỂM <b id="tap-score">0</b></div><div class="stat">THỜI GIAN <b id="tap-time">10</b>s</div>
+ <div style="padding:25px 0"><button class="tap-target" id="tap-target" disabled>GO!</button></div>
+ <p class="sub" id="tap-message">Nhấn BẮT ĐẦU để thử tốc độ của bạn.</p><button class="action-btn" id="tap-start">▶ BẮT ĐẦU</button>`;
+ let score=0,time=10,running=false;const target=document.getElementById("tap-target"),start=document.getElementById("tap-start");
+ start.addEventListener("click",()=>{clearInterval(tapTimer);score=0;time=10;running=true;target.disabled=false;target.textContent="TAP!";start.disabled=true;start.textContent="ĐANG CHƠI...";document.getElementById("tap-score").textContent="0";document.getElementById("tap-time").textContent="10";document.getElementById("tap-message").textContent="Nhanh tay lên!";tapTimer=setInterval(()=>{time--;document.getElementById("tap-time").textContent=String(time);if(time<=0){clearInterval(tapTimer);tapTimer=null;running=false;target.disabled=true;target.textContent="DONE";start.disabled=false;start.textContent="↻ CHƠI LẠI";document.getElementById("tap-message").textContent=`🏆 Bạn chạm được ${score} lần trong 10 giây!`; }},1000);});
+ target.addEventListener("click",()=>{if(!running)return;score++;document.getElementById("tap-score").textContent=String(score);target.style.transform="scale(.92)";setTimeout(()=>{target.style.transform="";},70);});
 }
 
 function memoryGame(){
-document.getElementById('gameArea').innerHTML=`
-<h2>🧠 Memory Match</h2>
-<p>Tìm các cặp hình giống nhau.</p>
-<p>Lượt: <b id="moves">0</b></p>
-<div class="memory" id="memoryGrid"></div>
-<button class="bigbutton" onclick="memoryGame()">Chơi lại</button>`;
-let icons=['🍎','🍌','🍇','🍓','🍒','🍉','🥝','🍍'];
-let cards=[...icons,...icons].sort(()=>Math.random()-.5),first=null,lock=false,moves=0,matched=0;
-let grid=document.getElementById('memoryGrid');
-cards.forEach((v,i)=>{
-let b=document.createElement('button');b.className='tile';b.textContent='❔';
-b.onclick=()=>{
-if(lock||b.dataset.done||b===first)return;
-b.textContent=v;
-if(!first){first=b;return}
-moves++;document.getElementById('moves').textContent=moves;
-if(first.textContent===b.textContent){first.dataset.done='1';b.dataset.done='1';first=null;matched+=2;if(matched===16)setTimeout(()=>alert('Chúc mừng! Bạn đã thắng!'),200)}
-else{lock=true;let old=first;first=null;setTimeout(()=>{old.textContent='❔';b.textContent='❔';lock=false},700)}
-};
-grid.appendChild(b);
-});
+ const panel=document.getElementById("game-panel");
+ panel.innerHTML=`<h2>🧠 Memory World</h2><p class="sub">Lật thẻ và tìm đủ 8 cặp biểu tượng giống nhau.</p>
+ <div class="stat">LƯỢT ĐI <b id="memory-moves">0</b></div><div class="stat">ĐÃ GHÉP <b id="memory-pairs">0/8</b></div>
+ <div class="memory-grid" id="memory-grid"></div><p class="sub" id="memory-message">Chọn hai thẻ để tìm cặp giống nhau.</p>
+ <button class="action-btn" id="memory-restart">↻ CHƠI LẠI</button>`;
+ const icons=["🍓","🍋","🍇","🍉","🍒","🥝","🍍","🥑"];
+ const cards=[...icons,...icons].sort(()=>Math.random()-.5);
+ let first=null,locked=false,moves=0,pairs=0;const grid=document.getElementById("memory-grid");
+ cards.forEach(icon=>{
+  const btn=document.createElement("button");btn.className="memory-card";btn.type="button";btn.textContent="?";btn.setAttribute("aria-label","Thẻ úp");
+  btn.addEventListener("click",()=>{
+   if(locked||btn.dataset.matched||btn===first)return;
+   btn.textContent=icon;btn.classList.add("open");btn.setAttribute("aria-label",icon);
+   if(!first){first=btn;return;}
+   moves++;document.getElementById("memory-moves").textContent=String(moves);
+   if(first.textContent===btn.textContent){
+    [first,btn].forEach(card=>{card.dataset.matched="1";card.disabled=true;card.classList.remove("open");card.classList.add("matched");});
+    first=null;pairs++;document.getElementById("memory-pairs").textContent=`${pairs}/8`;
+    if(pairs===8)document.getElementById("memory-message").textContent=`🏆 Xuất sắc! Bạn tìm đủ 8 cặp sau ${moves} lượt!`;
+   }else{
+    locked=true;const previous=first;first=null;
+    setTimeout(()=>{previous.textContent="?";btn.textContent="?";previous.classList.remove("open");btn.classList.remove("open");previous.setAttribute("aria-label","Thẻ úp");btn.setAttribute("aria-label","Thẻ úp");locked=false;},750);
+   }
+  });
+  grid.appendChild(btn);
+ });
+ document.getElementById("memory-restart").addEventListener("click",memoryGame);
 }
 </script>
 </body>
