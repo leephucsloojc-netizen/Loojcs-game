@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loojcs Games - Play Free Games</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:white;font-family:Arial,sans-serif}
+header{height:65px;background:#192235;display:flex;align-items:center;padding:0 5%;gap:25px;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;color:#ffbd35;white-space:nowrap}
+.logo span{color:#fff}
+.search{flex:1;max-width:480px;background:#28354d;border:0;border-radius:25px;padding:13px 18px;color:white;font-size:15px;outline:none}
+.search::placeholder{color:#b9c3d3}
+nav{display:flex;gap:18px}
+nav a{color:white;text-decoration:none;font-weight:bold;font-size:14px}
+.hero{margin:25px auto;width:90%;max-width:1200px;min-height:210px;border-radius:20px;padding:35px;background:linear-gradient(120deg,#ff8a00,#ffbd35 55%,#ffdf76);color:#182033;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+.hero h1{font-size:38px;margin:0 0 12px}
+.hero p{font-size:16px;font-weight:bold}
+.hero .emoji{font-size:100px}
+.playbtn{border:0;background:#172238;color:white;padding:13px 24px;border-radius:25px;font-weight:bold;font-size:15px;cursor:pointer}
+main{max-width:1200px;width:90%;margin:auto}
+.section-title{font-size:23px;margin:30px 0 18px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.cat{border:0;background:#26334a;color:white;padding:10px 17px;border-radius:20px;cursor:pointer}
+.cat.active,.cat:hover{background:#ffb52e;color:#172033;font-weight:bold}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.game{background:#202c40;border-radius:15px;overflow:hidden;cursor:pointer;transition:.2s}
+.game:hover{transform:translateY(-5px);box-shadow:0 8px 25px #0006}
+.cover{height:145px;display:flex;align-items:center;justify-content:center;font-size:65px}
+.game-info{padding:13px}
+.game-info h3{margin:0 0 7px;font-size:16px}
+.game-info p{margin:0;color:#aebbd0;font-size:12px}
+.tag{display:inline-block;margin-top:10px;background:#34435c;padding:5px 9px;border-radius:8px;font-size:11px}
+footer{text-align:center;color:#8290a8;padding:35px 10px;margin-top:35px}
+#screen{display:none;position:fixed;inset:0;background:#101522;z-index:10;overflow:auto;padding:15px}
+.game-top{display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:0 auto 15px}
+.game-top button{background:#26334a;color:white;border:0;padding:11px 17px;border-radius:12px;font-weight:bold}
+#gameArea{max-width:900px;margin:auto;text-align:center;background:#1b273b;border-radius:18px;padding:20px;min-height:400px}
+#gameArea h2{margin-top:5px}
+#gameArea button{cursor:pointer}
+#snakeCanvas{background:#0b1720;border:3px solid #35465d;border-radius:10px;max-width:100%;touch-action:none}
+.bigbutton{background:#ffb52e;color:#172033;border:0;border-radius:14px;padding:15px 28px;font-size:18px;font-weight:bold;margin:12px}
+.memory{display:grid;grid-template-columns:repeat(4,65px);gap:9px;justify-content:center;margin:20px auto}
+.tile{width:65px;height:65px;background:#34435c;border:0;border-radius:10px;font-size:30px;color:white}
+@media(max-width:750px){.games{grid-template-columns:repeat(2,1fr)}header{gap:10px;padding:0 3%}nav{display:none}.hero{padding:23px;min-height:175px}.hero h1{font-size:28px}.hero .emoji{font-size:65px}.cover{height:120px}}
+@media(max-width:390px){.games{gap:10px}.cover{height:105px;font-size:50px}.game-info{padding:10px}.memory{grid-template-columns:repeat(4,55px)}.tile{width:55px;height:55px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">LOOJCS<span> GAMES</span></div>
+<input class="search" id="search" placeholder="🔍 Tìm kiếm trò chơi..." oninput="render()">
+<nav><a href="#">Trang chủ</a><a href="#games">Trò chơi</a></nav>
+</header>
+
+<section class="hero">
+<div>
+<h1>PLAY. HAVE FUN.</h1>
+<p>Khám phá thế giới trò chơi miễn phí!</p>
+<button class="playbtn" onclick="document.getElementById('games').scrollIntoView()">CHƠI NGAY →</button>
+</div>
+<div class="emoji">🎮</div>
+</section>
+
+<main id="games">
+<h2 class="section-title">🔥 Khám phá trò chơi</h2>
+<div class="categories">
+<button class="cat active" onclick="filter('Tất cả',this)">Tất cả</button>
+<button class="cat" onclick="filter('Hành động',this)">⚔️ Hành động</button>
+<button class="cat" onclick="filter('Giải trí',this)">🎯 Giải trí</button>
+<button class="cat" onclick="filter('Trí tuệ',this)">🧠 Trí tuệ</button>
+</div>
+<div class="games" id="gameList"></div>
+</main>
+
+<footer>© 2026 Loojcs Games · Chơi game miễn phí mỗi ngày 🎮</footer>
+
+<div id="screen">
+<div class="game-top">
+<strong style="color:#ffbd35;font-size:20px">LOOJCS GAMES</strong>
+<button onclick="closeGame()">✕ Đóng game</button>
+</div>
+<div id="gameArea"></div>
+</div>
+
+<script>
+const games=[
+{id:'snake',name:'Snake Classic',cat:'Giải trí',emoji:'🐍',bg:'linear-gradient(135deg,#126b45,#27c77b)',desc:'Điều khiển rắn ăn mồi và lớn lên.'},
+{id:'click',name:'Speed Challenge',cat:'Giải trí',emoji:'⚡',bg:'linear-gradient(135deg,#d94b22,#ffbd35)',desc:'Thử thách tốc độ bấm của bạn.'},
+{id:'memory',name:'Memory Match',cat:'Trí tuệ',emoji:'🧠',bg:'linear-gradient(135deg,#5335a5,#a66aff)',desc:'Tìm những cặp hình giống nhau.'}
+];
+let category='Tất cả';
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+document.getElementById('gameList').innerHTML=games.filter(g=>(category==='Tất cả'||g.cat===category)&&(g.name.toLowerCase().includes(q)||g.desc.toLowerCase().includes(q))).map(g=>`
+<div class="game" onclick="openGame('${g.id}')">
+<div class="cover" style="background:${g.bg}">${g.emoji}</div>
+<div class="game-info"><h3>${g.name}</h3><p>${g.desc}</p><span class="tag">${g.cat}</span></div>
+</div>`).join('')||'<p>Không tìm thấy trò chơi.</p>';
+}
+function filter(c,b){category=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
+function closeGame(){document.getElementById('screen').style.display='none';stopSnake()}
+function openGame(id){
+document.getElementById('screen').style.display='block';
+if(id==='snake')snakeGame();
+if(id==='click')clickGame();
+if(id==='memory')memoryGame();
+}
+render();
+
+let snakeTimer=null;
+function stopSnake(){clearInterval(snakeTimer);snakeTimer=null}
+function snakeGame(){
+stopSnake();
+document.getElementById('gameArea').innerHTML=`
+<h2>🐍 Snake Classic</h2>
+<p>Điều khiển rắn ăn thức ăn. Dùng phím mũi tên hoặc nút bên dưới.</p>
+<p>Điểm: <b id="score">0</b></p>
+<canvas id="snakeCanvas" width="320" height="320"></canvas>
+<div style="margin-top:12px">
+<button class="bigbutton" onclick="snakeDir(0,-1)">⬆️</button><br>
+<button class="bigbutton" onclick="snakeDir(-1,0)">⬅️</button>
+<button class="bigbutton" onclick="snakeDir(0,1)">⬇️</button>
+<button class="bigbutton" onclick="snakeDir(1,0)">➡️</button>
+</div>
+<button class="bigbutton" onclick="snakeGame()">Chơi lại</button>`;
+let c=document.getElementById('snakeCanvas'),ctx=c.getContext('2d');
+let s=[{x:8,y:8},{x:7,y:8},{x:6,y:8}],d={x:1,y:0},food={x:13,y:8},score=0,dead=false;
+function draw(){
+ctx.fillStyle='#0b1720';ctx.fillRect(0,0,320,320);
+ctx.fillStyle='#ffbd35';ctx.fillRect(food.x*20,food.y*20,18,18);
+s.forEach((p,i)=>{ctx.fillStyle=i?'#29c978':'#a4ff5c';ctx.fillRect(p.x*20,p.y*20,18,18)});
+}
+function tick(){
+if(dead)return;
+let h={x:s[0].x+d.x,y:s[0].y+d.y};
+if(h.x<0||h.y<0||h.x>=16||h.y>=16||s.some(p=>p.x===h.x&&p.y===h.y)){
+dead=true;stopSnake();alert('Game Over! Điểm của bạn: '+score);return;
+}
+s.unshift(h);
+if(h.x===food.x&&h.y===food.y){score+=10;document.getElementById('score').textContent=score;food={x:Math.floor(Math.random()*16),y:Math.floor(Math.random()*16)}}
+else s.pop();
+draw();
+}
+window.snakeDir=(x,y)=>{if(x!==-d.x||y!==-d.y)d={x,y}};
+window.onkeydown=e=>{if(document.getElementById('screen').style.display==='block'){if(e.key==='ArrowUp')snakeDir(0,-1);if(e.key==='ArrowDown')snakeDir(0,1);if(e.key==='ArrowLeft')snakeDir(-1,0);if(e.key==='ArrowRight')snakeDir(1,0)}};
+draw();snakeTimer=setInterval(tick,150);
+}
+
+function clickGame(){
+document.getElementById('gameArea').innerHTML=`
+<h2>⚡ Speed Challenge</h2>
+<p>Bấm nút càng nhiều càng tốt trong 10 giây!</p>
+<h1 id="clickScore" style="font-size:55px;color:#ffbd35">0</h1>
+<h3 id="timeLeft">10 giây</h3>
+<button class="bigbutton" id="clickBtn">BẮT ĐẦU</button>
+<p id="clickMsg">Sẵn sàng chưa?</p>`;
+let score=0,time=10,started=false,timer=null,btn=document.getElementById('clickBtn');
+btn.onclick=()=>{
+if(!started){started=true;score=0;time=10;btn.textContent='BẤM THẬT NHANH!';timer=setInterval(()=>{time--;document.getElementById('timeLeft').textContent=time+' giây';if(time<=0){clearInterval(timer);started=false;btn.textContent='CHƠI LẠI';document.getElementById('clickMsg').textContent='Kết quả: '+score+' lần bấm!'}},1000);return}
+score++;document.getElementById('clickScore').textContent=score;
+};
+}
+
+function memoryGame(){
+document.getElementById('gameArea').innerHTML=`
+<h2>🧠 Memory Match</h2>
+<p>Tìm các cặp hình giống nhau.</p>
+<p>Lượt: <b id="moves">0</b></p>
+<div class="memory" id="memoryGrid"></div>
+<button class="bigbutton" onclick="memoryGame()">Chơi lại</button>`;
+let icons=['🍎','🍌','🍇','🍓','🍒','🍉','🥝','🍍'];
+let cards=[...icons,...icons].sort(()=>Math.random()-.5),first=null,lock=false,moves=0,matched=0;
+let grid=document.getElementById('memoryGrid');
+cards.forEach((v,i)=>{
+let b=document.createElement('button');b.className='tile';b.textContent='❔';
+b.onclick=()=>{
+if(lock||b.dataset.done||b===first)return;
+b.textContent=v;
+if(!first){first=b;return}
+moves++;document.getElementById('moves').textContent=moves;
+if(first.textContent===b.textContent){first.dataset.done='1';b.dataset.done='1';first=null;matched+=2;if(matched===16)setTimeout(()=>alert('Chúc mừng! Bạn đã thắng!'),200)}
+else{lock=true;let old=first;first=null;setTimeout(()=>{old.textContent='❔';b.textContent='❔';lock=false},700)}
+};
+grid.appendChild(b);
+});
+}
+</script>
+</body>
+</html>
