@@ -3,669 +3,241 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#10152b">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101426">
 <title>Loojcs Games</title>
 
 <style>
-:root{
---bg:#10152b;
---panel:#1b2340;
---text:#f6f7ff;
---muted:#aab4d0;
---cyan:#54dcff;
---yellow:#ffd45b;
-}
-
 *{box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-
 body{
-margin:0;
-min-height:100vh;
-background:radial-gradient(ellipse at 50% -20%,#354b85,#171e3a 48%,#0c1124);
-color:var(--text);
-font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+ margin:0;
+ background:#101426;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
-
-button,input{font:inherit}
-button{cursor:pointer}
-
-.topbar{
-height:72px;
-padding:0 max(4%,calc((100% - 1240px)/2));
-display:flex;
-align-items:center;
-gap:22px;
-position:sticky;
-top:0;
-z-index:20;
-background:#11182bef;
-border-bottom:1px solid #ffffff16;
-backdrop-filter:blur(16px);
+header{
+ height:65px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 18px;
+ background:#191f36;
+ border-bottom:1px solid #303957;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
-
-.brand{
-font-weight:1000;
-font-size:23px;
-letter-spacing:-1px;
-color:white;
-white-space:nowrap;
-text-shadow:0 3px 0 #384b83;
+.logo{
+ font-size:23px;
+ font-weight:900;
+ color:#8b9cff;
 }
-
-.brand span{color:var(--cyan)}
-.brand b{color:var(--yellow);margin-left:4px}
-
-.searchbox{
-flex:1;
-max-width:490px;
-position:relative;
+.logo span{color:#fff}
+.menu-btn{
+ background:#303957;
+ border:0;
+ color:white;
+ padding:10px 14px;
+ border-radius:10px;
+ font-weight:bold;
 }
-
-.searchbox:before{
-content:"⌕";
-position:absolute;
-left:15px;
-top:3px;
-font-size:27px;
-color:#9eafd5;
-}
-
-.search{
-width:100%;
-border:1px solid #ffffff20;
-background:#ffffff0d;
-border-radius:15px;
-padding:12px 15px 12px 43px;
-outline:none;
-color:white;
-}
-
-.search::placeholder{color:#9eabc9}
-
-.search:focus{
-border-color:var(--cyan);
-box-shadow:0 0 0 3px #54dcff20;
-}
-
-.nav{margin-left:auto}
-
-.nav a{
-font-size:13px;
-font-weight:900;
-color:#d7e5ff;
-text-decoration:none;
-}
-
-.hero-wrap{
-max-width:1240px;
-width:92%;
-margin:28px auto 34px;
-}
-
 .hero{
-min-height:320px;
-border-radius:30px;
-position:relative;
-overflow:hidden;
-padding:44px 5%;
-display:flex;
-align-items:center;
-background:linear-gradient(115deg,#2359a8,#5847a5 52%,#a34383);
-border:1px solid #ffffff35;
-box-shadow:0 18px 0 #090e20,0 25px 55px #0008;
+ margin:18px;
+ padding:27px 20px;
+ border-radius:20px;
+ background:linear-gradient(120deg,#5636c9,#2464bd,#13a5a5);
+ position:relative;
+ overflow:hidden;
 }
-
-.hero:before{
-content:"";
-position:absolute;
-width:380px;
-height:380px;
-border-radius:50%;
-right:8%;
-top:-160px;
-background:#ffffff18;
-box-shadow:0 0 0 35px #ffffff0c,0 0 0 75px #ffffff08;
+.hero h1{font-size:29px;margin:0 0 10px}
+.hero p{color:#e2eaff;margin:0;font-size:14px}
+.section{
+ padding:5px 18px;
 }
-
-.hero:after{
-content:"";
-position:absolute;
-width:240px;
-height:240px;
-border-radius:50%;
-right:27%;
-bottom:-190px;
-background:#54dcff30;
+.section-title{
+ font-size:21px;
+ font-weight:900;
+ margin:15px 0;
 }
-
-.hero-copy{
-position:relative;
-z-index:2;
-max-width:600px;
+.search{
+ width:100%;
+ padding:14px;
+ border:1px solid #343d5d;
+ border-radius:12px;
+ background:#1b223a;
+ color:white;
+ outline:none;
+ font-size:15px;
+ margin-bottom:17px;
 }
-
-.kicker{
-display:inline-block;
-padding:8px 13px;
-background:#10152b55;
-border:1px solid #ffffff55;
-border-radius:999px;
-color:#bdf5ff;
-font-size:11px;
-font-weight:1000;
-letter-spacing:1.6px;
+.games{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px;
 }
-
-.hero h1{
-font-size:clamp(36px,5.5vw,66px);
-line-height:.98;
-letter-spacing:-2.5px;
-color:white;
-margin:16px 0 12px;
-text-shadow:0 5px 0 #202b5b;
+.game{
+ background:#1b223a;
+ border:1px solid #303957;
+ border-radius:16px;
+ overflow:hidden;
+ cursor:pointer;
+ transition:.2s;
 }
-
-.hero p{
-color:#f1edff;
-font-weight:750;
-font-size:clamp(14px,2vw,18px);
-max-width:440px;
-line-height:1.55;
-}
-
-.hero-cta{
-border:0;
-border-radius:14px;
-padding:14px 22px;
-background:linear-gradient(#fff0a9,#ffc53e);
-color:#60400d;
-font-weight:1000;
-box-shadow:0 6px 0 #a66a1a;
-margin-top:10px;
-transition:.18s;
-}
-
-.hero-cta:hover{
-transform:translateY(-3px);
-filter:brightness(1.06);
-}
-
-.hero-mascot{
-position:absolute;
-right:9%;
-bottom:-18px;
-font-size:clamp(130px,23vw,220px);
-filter:drop-shadow(0 18px 0 #10152b75);
-animation:bob 3.5s ease-in-out infinite;
-z-index:1;
-}
-
-@keyframes bob{
-50%{transform:translateY(-13px) rotate(4deg)}
-}
-
-main{
-width:92%;
-max-width:1240px;
-margin:auto;
-}
-
-.section-head{
-display:flex;
-justify-content:space-between;
-align-items:end;
-margin:32px 0 16px;
-}
-
-.section-head h2{
-font-size:27px;
-margin:0;
-color:white;
-letter-spacing:-.5px;
-}
-
-.section-head p{
-font-size:13px;
-color:var(--muted);
-margin:6px 0 0;
-}
-
-.game-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:21px;
-}
-
-.game-card{
-background:linear-gradient(145deg,#293556,#1a2340);
-border:1px solid #ffffff20;
-border-radius:23px;
-overflow:hidden;
-box-shadow:0 7px 0 #090e20,0 16px 30px #0004;
-transition:transform .2s,box-shadow .2s;
-cursor:pointer;
-}
-
-.game-card:hover{
-transform:translateY(-7px) scale(1.012);
-box-shadow:0 10px 0 #090e20,0 22px 35px #0006;
-}
-
+.game:active{transform:scale(.97)}
+.game:hover{border-color:#8495ff}
 .cover{
-height:205px;
-position:relative;
-display:grid;
-place-items:center;
-overflow:hidden;
-isolation:isolate;
+ height:125px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:62px;
+ position:relative;
+ overflow:hidden;
 }
-
-.cover:before{
-content:"";
-position:absolute;
-width:190px;
-height:190px;
-border-radius:50%;
-background:#ffffff20;
-border:2px solid #ffffff45;
-box-shadow:0 0 0 20px #ffffff0c,0 0 0 40px #ffffff08;
-z-index:-1;
+.blox{
+ background:linear-gradient(135deg,#075985,#2563eb,#7c3aed);
 }
-
+.snake{
+ background:linear-gradient(135deg,#064e3b,#059669,#84cc16);
+}
 .cover:after{
-content:"";
-position:absolute;
-inset:0;
-background:linear-gradient(135deg,#ffffff20,transparent 48%,#0003);
-z-index:-1;
+ content:"";
+ position:absolute;
+ width:140px;
+ height:140px;
+ border:2px solid #ffffff20;
+ border-radius:50%;
 }
-
-.cover-emoji{
-position:relative;
-z-index:1;
-font-size:100px;
-filter:drop-shadow(0 12px 0 #10152b66);
-transform:rotate(-8deg);
-transition:.25s;
+.game-info{padding:12px}
+.game-name{font-weight:900;font-size:15px}
+.game-type{font-size:12px;color:#aab5d1;margin-top:5px}
+.play{
+ display:block;
+ text-align:center;
+ background:#5865f2;
+ color:white;
+ padding:10px;
+ margin-top:11px;
+ border-radius:9px;
+ font-weight:bold;
+ font-size:13px;
 }
-
-.game-card:hover .cover-emoji{
-transform:translateY(-7px) rotate(5deg) scale(1.08);
-}
-
-.game-label{
-position:absolute;
-z-index:2;
-left:13px;
-top:13px;
-border-radius:9px;
-padding:7px 10px;
-background:#11182bdc;
-color:#eafaff;
-border:1px solid #ffffff35;
-font-size:10px;
-font-weight:1000;
-letter-spacing:.7px;
-}
-
-.card-body{padding:16px 17px 17px}
-
-.card-body h3{
-font-size:18px;
-margin:0 0 7px;
-color:white;
-}
-
-.card-body p{
-font-size:12px;
-line-height:1.55;
-color:#b2bdd8;
-margin:0;
-}
-
-.card-bottom{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-top:15px;
-}
-
-.tag{
-font-size:10px;
-font-weight:900;
-color:#b8f2ff;
-background:#54dcff18;
-border:1px solid #54dcff30;
-border-radius:8px;
-padding:7px 10px;
-}
-
-.play-pill{
-width:37px;
-height:37px;
-border-radius:12px;
-background:linear-gradient(#fff0a9,#ffc53e);
-color:#65430d;
-display:grid;
-place-items:center;
-box-shadow:0 4px 0 #a66a1a;
-font-size:14px;
-}
-
-.no-result{
-grid-column:1/-1;
-text-align:center;
-background:#202a49;
-padding:32px;
-border-radius:18px;
-color:#b2bdd8;
-border:1px solid #ffffff20;
-}
-
+.game:hover .play{background:#7582ff}
 footer{
-text-align:center;
-color:#8794b7;
-font-size:12px;
-padding:48px 12px 30px;
+ text-align:center;
+ padding:30px 15px;
+ color:#78839f;
+ font-size:12px;
 }
-
-#game-screen{
-display:none;
-position:fixed;
-inset:0;
-z-index:50;
-overflow:auto;
-padding:calc(12px + env(safe-area-inset-top)) 13px calc(22px + env(safe-area-inset-bottom));
-background:radial-gradient(circle at top,#283e70,#10152b 65%);
+#player{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:#080d19;
 }
-
-.game-toolbar{
-max-width:900px;
-margin:0 auto 13px;
-display:flex;
-justify-content:space-between;
-align-items:center;
+#player iframe{
+ width:100%;
+ height:100%;
+ border:0;
+ background:#080d19;
 }
-
-.game-toolbar strong{
-color:var(--cyan);
-font-weight:1000;
+.back{
+ position:absolute;
+ top:12px;
+ left:12px;
+ z-index:5;
+ background:#252e49;
+ border:1px solid #56617d;
+ color:white;
+ border-radius:10px;
+ padding:10px 15px;
+ font-weight:bold;
 }
-
-.exit-btn{
-border:1px solid #ffffff30;
-background:#202a49;
-color:white;
-border-radius:12px;
-padding:10px 14px;
-font-weight:900;
-box-shadow:0 4px 0 #090e20;
+@media(min-width:650px){
+ .games{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cover{height:165px}
+ .section,.hero{max-width:1000px;margin-left:auto;margin-right:auto}
 }
-
-#game-panel{
-max-width:900px;
-min-height:490px;
-margin:auto;
-text-align:center;
-background:#1b2340;
-border:1px solid #ffffff24;
-border-radius:25px;
-padding:clamp(14px,4vw,28px);
-box-shadow:0 8px 0 #090e20,0 18px 40px #0005;
-color:white;
-}
-
-.snake-frame{
-display:block;
-width:100%;
-height:calc(100dvh - 100px);
-min-height:550px;
-border:0;
-border-radius:16px;
-background:#081c15;
-}
-
-@media(max-width:700px){
-.topbar{
-height:62px;
-padding:0 4%;
-gap:11px;
-}
-
-.brand{font-size:18px}
-.nav{display:none}
-
-.search{
-font-size:12px;
-padding:10px 12px 10px 38px;
-}
-
-.hero-wrap{
-width:92%;
-margin:18px auto 25px;
-}
-
-.hero{
-min-height:235px;
-padding:27px 22px;
-border-radius:23px;
-}
-
-.hero-mascot{
-right:0%;
-font-size:118px;
-opacity:.9;
-}
-
-.hero h1{
-font-size:38px;
-max-width:270px;
-}
-
-.hero p{
-font-size:13px;
-max-width:225px;
-}
-
-.game-grid{
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
-}
-
-.cover{height:137px}
-.cover-emoji{font-size:65px}
-
-.card-body{padding:11px}
-.card-body h3{font-size:14px}
-.card-body p{font-size:11px}
-
-#game-panel{padding:17px 9px}
-
-.snake-frame{
-height:calc(100dvh - 90px);
-min-height:500px;
-}
-}
-
-@media(max-width:380px){
-.brand{font-size:16px}
-.hero h1{font-size:33px}
-.cover{height:120px}
-.cover-emoji{font-size:57px}
-.card-body p{font-size:10px}
+@media(min-width:950px){
+ .games{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-<div class="brand">LOOJCS <span>GAMES</span><b>★</b></div>
-
-<div class="searchbox">
-<input class="search" id="search" type="search"
-placeholder="Tìm trò chơi..." autocomplete="off">
-</div>
-
-<nav class="nav">
-<a href="#games">KHÁM PHÁ</a>
-</nav>
+<header>
+ <div class="logo">LOOJCS <span>GAMES</span></div>
+ <button class="menu-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">☰ MENU</button>
 </header>
 
-<section class="hero-wrap">
-<div class="hero">
-
-<div class="hero-copy">
-<span class="kicker">WELCOME TO LOOJCS WORLD</span>
-
-<h1>GAME HAY NHẤT<br>MỌI THỜI ĐẠI</h1>
-
-<p>Game hay nhất mọi thời đại của Loojc. Chọn trò chơi yêu thích và bắt đầu cuộc vui!</p>
-
-<button class="hero-cta"
-onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
-KHÁM PHÁ GAME　➜
-</button>
-</div>
-
-<div class="hero-mascot">🧑‍🚀</div>
-
-</div>
+<section class="hero">
+ <h1>🎮 PLAY YOUR GAME!</h1>
+ <p>Khám phá thế giới game và bắt đầu cuộc phiêu lưu của bạn.</p>
 </section>
 
-<main id="games">
+<main class="section">
+ <div class="section-title">🔥 Tất cả trò chơi</div>
 
-<div class="section-head">
-<div>
-<h2>🐉 Trò chơi của Loojcs</h2>
-<p>Khám phá trò chơi sinh tồn rắn rồng của Loojcs</p>
-</div>
-</div>
+ <input class="search" id="search" placeholder="🔍 Tìm kiếm trò chơi..." oninput="searchGames()">
 
-<div class="game-grid" id="game-list"></div>
+ <div class="games" id="games">
 
+  <div class="game" data-name="blox fruit bloxfruit">
+   <div class="cover blox">🍎⚔️</div>
+   <div class="game-info">
+    <div class="game-name">Blox Fruit</div>
+    <div class="game-type">⚔️ Phiêu lưu · Chiến đấu</div>
+    <div class="play">▶ CHƠI NGAY</div>
+   </div>
+  </div>
+
+  <div class="game" data-name="snake snake block">
+   <div class="cover snake">🐍</div>
+   <div class="game-info">
+    <div class="game-name">Snake Block</div>
+    <div class="game-type">🐍 Arcade · Giải trí</div>
+    <div class="play">▶ CHƠI NGAY</div>
+   </div>
+  </div>
+
+ </div>
 </main>
 
 <footer>
-© 2026 LOOJCS GAMES · MADE FOR FUN ✦
+ Loojcs Games © 2026<br>
+ Chơi game và tận hưởng niềm vui!
 </footer>
 
-<div id="game-screen">
-
-<div class="game-toolbar">
-<strong>★ LOOJCS ARCADE</strong>
-<button class="exit-btn" onclick="closeGame()">✕ THOÁT GAME</button>
-</div>
-
-<div id="game-panel"></div>
-
+<div id="player">
+ <button class="back" onclick="closeGame()">← QUAY LẠI</button>
+ <iframe id="gameFrame" allow="fullscreen; autoplay"></iframe>
 </div>
 
 <script>
-"use strict";
-
-const games=[
-{
-id:"snake",
-name:"Snake Block",
-category:"Giải trí",
-emoji:"🐉",
-label:"DRAGON SNAKE",
-color:"linear-gradient(135deg,#36cda0,#167d9c)",
-desc:"Rắn và rồng — 5 độ khó, skin và bản đồ đặc biệt!"
+function openGame(file){
+ document.getElementById('gameFrame').src=file;
+ document.getElementById('player').style.display='block';
+ document.body.style.overflow='hidden';
 }
-];
-
-const list=document.getElementById("game-list");
-const search=document.getElementById("search");
-
-function renderGames(){
-
-const q=search.value.trim().toLocaleLowerCase("vi");
-
-const visible=games.filter(g=>
-`${g.name} ${g.desc}`.toLocaleLowerCase("vi").includes(q)
-);
-
-list.innerHTML="";
-
-if(!visible.length){
-list.innerHTML='<div class="no-result">Không tìm thấy game phù hợp.</div>';
-return;
-}
-
-visible.forEach(g=>{
-
-const card=document.createElement("article");
-
-card.className="game-card";
-card.tabIndex=0;
-
-card.innerHTML=`
-<div class="cover" style="background:${g.color}">
-<span class="game-label">${g.label}</span>
-<span class="cover-emoji">${g.emoji}</span>
-</div>
-
-<div class="card-body">
-<h3>${g.name}</h3>
-<p>${g.desc}</p>
-
-<div class="card-bottom">
-<span class="tag">${g.category}</span>
-<span class="play-pill">▶</span>
-</div>
-</div>
-`;
-
-card.addEventListener("click",()=>openGame(g.id));
-
-card.addEventListener("keydown",e=>{
-if(e.key==="Enter")openGame(g.id);
-});
-
-list.appendChild(card);
-
-});
-
-}
-
-search.addEventListener("input",renderGames);
-
-function openGame(id){
-
-const screen=document.getElementById("game-screen");
-const panel=document.getElementById("game-panel");
-
-screen.style.display="block";
-
-if(id==="snake"){
-
-panel.innerHTML=`
-<iframe
-class="snake-frame"
-src="./snake.html"
-title="Snake Dragon"
-allow="fullscreen"
-loading="eager">
-</iframe>
-`;
-
-}
-
-}
-
 function closeGame(){
-
-document.getElementById("game-screen").style.display="none";
-document.getElementById("game-panel").innerHTML="";
-
+ document.getElementById('player').style.display='none';
+ document.getElementById('gameFrame').src='';
+ document.body.style.overflow='auto';
 }
-
-renderGames();
+function searchGames(){
+ let q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.game').forEach(g=>{
+  g.style.display=g.dataset.name.includes(q)?'block':'none';
+ });
+}
+document.querySelectorAll('.game').forEach((g,i)=>{
+ g.addEventListener('click',()=>{
+  openGame(i===0?'./bloxfruit.html':'./snake.html');
+ });
+});
 </script>
 
 </body>
