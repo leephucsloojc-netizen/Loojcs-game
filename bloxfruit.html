@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><style>
 *{box-sizing:border-box}body{margin:0;background:#02102e;color:#fff;text-align:center;font-family:Arial;touch-action:none;height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center}
-h3{margin:0;font-size:13px;line-height:16px}.wrap{position:relative;width:min(98vw,560px)}canvas{border:3px solid #90e0ef;border-radius:14px;width:100%;aspect-ratio:900/520;display:block}
-.top{width:min(98vw,560px)}.bar{font-weight:bold;font-size:10px;line-height:12px;display:flex;align-items:center;gap:5px}.bar span{white-space:nowrap}
+h3{margin:0;font-size:13px;line-height:16px}.wrap{position:relative;width:min(99vw,1000px)}canvas{border:3px solid #90e0ef;border-radius:14px;width:100%;aspect-ratio:900/520;display:block}
+.top{width:min(99vw,1000px)}.bar{font-weight:bold;font-size:10px;line-height:12px;display:flex;align-items:center;gap:5px}.bar span{white-space:nowrap}
 .hp{flex:1;height:8px;background:#161616;border-radius:8px;overflow:hidden;border:1px solid #fff}.hp div{height:100%}
 #php{background:linear-gradient(90deg,#1f9d4d,#8bf56a)}#ehp{background:linear-gradient(90deg,#d90429,#ff8500)}#en{background:linear-gradient(90deg,#4361ee,#4cc9f0)}
 #msg{color:#caf0f8;font-weight:bold;height:15px;font-size:12px;line-height:15px}
@@ -147,7 +147,12 @@ function iceBird(){if(cd.c>0)return msg(`⏳ C hồi ${(cd.c/1000).toFixed(1)}s`
  cd.c=7500;updCD();P.face=E.x>P.x?1:-1;P.atk=20;P.slashT=16;P.castT=15;anim=0;shake=Math.max(shake,6);
  msg(sV2(3)?'🐉 C V2 AWAK: ICE DRAGON!!':'🦅 C: ICE BIRD!!');sl.push({x:P.x+P.face*54,y:P.y-66,face:P.face,combo:0,l:16,max:16});
  boom(P.x+P.face*44,P.y-82,sV2(3)?1.15:.9);puff(P.x,398,8);shardBurst(P.x+P.face*50,P.y-82,sV2(3)?18:12,P.face>0?0:Math.PI);
- bi.push({x:P.x+P.face*36,y:P.y-88,vx:P.face*15.5,vy:-.35,face:P.face,phase:R()*7,big:sV2(3)?1.45:1.18,life:sV2(3)?130:80,trail:0,hostile:0,dragon:sV2(3)?1:0,age:0,cx:P.x+P.face*105,cy:205})}
+ if(sV2(3)){
+  let dir=R()<.5?-1:1,side=P.face;
+  bi.push({x:P.x+side*92,y:P.y-88,vx:0,vy:0,face:side,phase:R()*7,big:1.62,life:190,trail:0,hostile:0,dragon:1,cV2:1,age:0,cx:P.x+side*18,cy:P.y-92,orbitDir:dir,orbitRadius:104});
+ }else{
+  bi.push({x:P.x+P.face*36,y:P.y-88,vx:P.face*15.5,vy:-.35,face:P.face,phase:R()*7,big:1.18,life:80,trail:0,hostile:0,dragon:0,age:0});
+ }}
 function iceZone(){if(cd.v>0)return msg(`⏳ V hồi ${(cd.v/1000).toFixed(1)}s`);if(!spend(60))return;
  cd.v=10000;updCD();P.atk=22;P.slashT=16;P.castT=16;anim=2;shake=Math.max(shake,10);
  msg(sV2(4)?'🌀 V V2: ABSOLUTE ZERO!!':'🌀 V: GLACIAL EPOCH!!');
@@ -610,20 +615,33 @@ function draw(now){requestAnimationFrame(draw);let dt=Math.min(now-(last||now),5
   if(t.life>0)drawTrident(t)});
  bi=bi.filter(b=>b.life>0);bi.forEach(b=>{b.life--;
   if(b.dragon){b.age++;
-   if(b.age<=42){let a=Math.PI/2+b.face*b.age/42*Math.PI*2;
-    let px=b.cx+Math.cos(a)*88*b.face,py=b.cy+Math.sin(a)*74;
-    b.vx=px-b.x;b.vy=py-b.y;b.x=px;b.y=py}
-   else{let dx=E.x-b.x,dy=E.y-66-b.y,len=Math.hypot(dx,dy)||1;
-    b.vx+=(dx/len*21-b.vx)*.2;b.vy+=(dy/len*21-b.vy)*.2;b.x+=b.vx;b.y+=b.vy}}
+   if(b.cV2&&b.age<=58){
+    let a=-Math.PI/2+b.orbitDir*(b.age/58)*Math.PI*2;
+    let px=b.cx+Math.cos(a)*b.orbitRadius,py=b.cy+Math.sin(a)*b.orbitRadius*.72;
+    b.vx=px-b.x;b.vy=py-b.y;b.x=px;b.y=py;
+    b.face=E.x>=b.x?1:-1;
+   }else{
+    let dx=E.x-b.x,dy=E.y-66-b.y,len=Math.hypot(dx,dy)||1;
+    b.vx+=(dx/len*(b.cV2?25:21)-b.vx)* (b.cV2?.28:.2);
+    b.vy+=(dy/len*(b.cV2?25:21)-b.vy)* (b.cV2?.28:.2);
+    b.x+=b.vx;b.y+=b.vy;b.face=dx>=0?1:-1;
+   }}
   else{b.x+=b.vx;b.y+=b.vy;b.vy+=.02}
   if(++b.trail%2==0){shardBurst(b.x-b.face*68,b.y+8,3,b.face>0?Math.PI:0);spark(b.x-b.face*64,b.y,'#caf0f8',3);
    pu.push({x:b.x-b.face*62,y:b.y+12,vx:-b.face*1.6,vy:.5,r:10,l:20})}
   drawBird(b,now);let target=b.hostile?P:E;
-  if(target.hp>0&&(!b.dragon||b.age>42)&&Math.abs(b.x+b.face*62-target.x)<82&&Math.abs(b.y-(target.y-66))<92){b.life=0;shake=13;puff(target.x,400,12);
+  if(target.hp>0&&(!b.dragon||b.age>(b.cV2?58:42))&&Math.abs(b.x+b.face*62-target.x)<82&&Math.abs(b.y-(target.y-66))<92){b.life=0;shake=13;puff(target.x,400,12);
    boom(target.x,target.y-68,b.dragon?2.5:2.05);shardBurst(target.x,target.y-68,b.dragon?34:24);
    for(let i=0;i<(b.dragon?9:7);i++)sp.push({x:target.x-(b.dragon?96:72)+i*24,h:0,maxH:(b.dragon?82:62)+R()*76-Math.abs(i-(b.dragon?4:3))*9,w:b.dragon?30:26,lean:(i-(b.dragon?4:3))*5,life:56});
    ch.push({x:target.x,y:410,s:b.dragon?54:42,rot:.25,tilt:.15,life:120,pop:0,delay:0,bright:1});
-   damage(target,(b.dragon?21:16)+R()*9|0,b.dragon?'🐉💥':'🦅💥');
+   damage(target,(b.cV2?34:b.dragon?21:16)+R()*(b.cV2?12:9)|0,b.dragon?'🐉💥':'🦅💥');
+   if(b.cV2&&!b.hostile){
+    target.frozen=Math.max(target.frozen,3600);target.stun=Math.max(target.stun,2800);target.slow=Math.max(target.slow,4200);target.vx=0;
+    zo.push({x:target.x,y:414,rx:190,ry:58,r:18,life:430,hitDone:1,hitTime:0,wasInside:0,stunCd:0});
+    for(let i=0;i<11;i++)sp.push({x:target.x-125+i*25,h:0,maxH:62+R()*75,w:25,lean:(i-5)*4,life:66});
+    boom(target.x,398,1.9);shardBurst(target.x,392,28,-Math.PI/2);
+    floatText(target.x,target.y-175,'❄️ C V2: ĐÓNG BĂNG!','#fff');msg('🐉 C V2: Rồng băng lao tới, đóng băng và tạo vùng băng!');
+   }
    if(b.hostile){floatText(P.x,P.y-158,'❄️ BOSS ĐÓNG BĂNG!','#fff');msg('🦅 Boss Ice Bird trúng mình!')}
    else{E.stun=Math.max(E.stun,b.dragon?2500:1900);E.frozen=Math.max(E.frozen,b.dragon?1700:1200);E.vx=0;
     floatText(E.x,E.y-158,b.dragon?'🐉 RỒNG ĐÓNG BĂNG!':'❄️ ĐÓNG BĂNG!','#fff');msg(b.dragon?'🐉 C V2 rồng băng trúng!':'🦅 C trúng!')}}
